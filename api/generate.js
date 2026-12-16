@@ -33,28 +33,35 @@ module.exports = async function handler(req, res) {
     '{"fbAd":"High-converting Meta (FB/IG) ad copy with hook, bullet points, and WhatsApp CTA","videoScript":"15-second TikTok/Reels/Xiaohongshu spoken script split into [0-3s Hook], [3-10s Value], [10-15s CTA]","waDay0":"Friendly Day-0 WhatsApp icebreaker within 30 seconds of enquiry","waObjection":"Low-pressure WhatsApp response when prospect says too expensive or let me think","waDay3":"Non-pushy Day-3 WhatsApp follow-up to revive blue-ticked leads"}'
   ].join('\n');
 
-  try {
-    const apiUrl = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=' + encodeURIComponent(apiKey);
-    const aiRes = await fetch(apiUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: { temperature: 0.7, responseMimeType: 'application/json' }
-      })
-    });
+  const models = ['gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3.8-flash'];
+  let lastError = 'AI generation failed';
 
-    if (!aiRes.ok) {
-      const errData = await aiRes.json().catch(() => ({}));
-      const msg = (errData && errData.error && errData.error.message) ? errData.error.message : ('Gemini HTTP ' + aiRes.status);
-      return res.status(502).json({ error: msg });
+  for (let i = 0; i < models.length; i++) {
+    try {
+      const apiUrl = 'https://generativelanguage.googleapis.com/v1beta/models/' + models[i] + ':generateContent?key=' + encodeURIComponent(apiKey);
+      const aiRes = await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { temperature: 0.7, responseMimeType: 'application/json' }
+        })
+      });
+
+      if (!aiRes.ok) {
+        const errData = await aiRes.json().catch(() => ({}));
+        lastError = (errData && errData.error && errData.error.message) ? errData.error.message : ('HTTP ' + aiRes.status);
+        continue;
+      }
+
+      const aiJson = await aiRes.json();
+      let rawText = (aiJson && aiJson.candidates && aiJson.candidates[0] && aiJson.candidates[0].content && aiJson.candidates[0].content.parts && aiJson.candidates[0].content.parts[0] && aiJson.candidates[0].content.parts[0].text) || '{}';
+      rawText = rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+      return res.status(200).json(JSON.parse(rawText));
+    } catch (e) {
+      lastError = e.message || lastError;
     }
-
-    const aiJson = await aiRes.json();
-    let rawText = (aiJson && aiJson.candidates && aiJson.candidates[0] && aiJson.candidates[0].content && aiJson.candidates[0].content.parts && aiJson.candidates[0].content.parts[0] && aiJson.candidates[0].content.parts[0].text) || '{}';
-    rawText = rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
-    return res.status(200).json(JSON.parse(rawText));
-  } catch (e) {
-    return res.status(502).json({ error: e.message || 'AI generation failed' });
   }
+
+  return res.status(502).json({ error: lastError });
 };
