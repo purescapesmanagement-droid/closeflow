@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CloseFlow MY — 马来西亚三语获客与 WhatsApp 成交引擎</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+body {
+font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+background-color: #f8fafc;
+color: #0f172a;
+}
+.tab-active {
+background-color: #0f172a;
+color: #ffffff;
+}
+</style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-200 selection:text-emerald-950">
+<!-- Toast Notification -->
+<div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-xl transition-all">
+<i data-lucide="check-circle-2" class="h-4 w-4 text-emerald-400"></i>
+<span id="toastText">已复制到剪贴板</span>
+</div>
+<!-- Top Navigation -->
+<header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+<div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
+<div class="flex items-center gap-2.5">
+<div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-sm">
+<i data-lucide="zap" class="h-5 w-5"></i>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="text-base font-bold tracking-tight text-slate-900">CloseFlow</span>
+<span class="rounded-md bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-800">MY</span>
+</div>
+<p class="hidden text-[11px] text-slate-500 sm:block">三语获客 × WhatsApp 成交引擎</p>
+</div>
+</div>
+<!-- View Switcher -->
+<nav class="flex items-center gap-1 rounded-xl bg-slate-100 p-1">
+<button data-view="landing" class="nav-btn tab-active flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition sm:text-sm">
+<i data-lucide="layout" class="h-3.5 w-3.5"></i>
+<span>产品官网</span>
+</button>
+<button data-view="workspace" class="nav-btn flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 transition sm:text-sm">
+<i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
+<span>AI 工作台</span>
+</button>
+<button data-view="cmo" class="nav-btn flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 transition sm:text-sm">
+<i data-lucide="trending-up" class="h-3.5 w-3.5"></i>
+<span>CMO 营收看板</span>
+</button>
+</nav>
+<button id="headerCtaBtn" class="hidden rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-emerald-700 transition sm:inline-flex sm:items-center sm:gap-1.5">
+<span>立即免费试用</span>
+<i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+</button>
+</div>
+</header>
+<!-- MAIN CONTENT -->
+<main class="flex-1">
+<!-- ================= VIEW 1: LANDING PAGE ================= -->
+<section id="view-landing" class="view-section">
+<!-- Hero -->
+<div class="relative overflow-hidden bg-gradient-to-b from-white via-emerald-50/40 to-slate-50 pt-12 pb-16 sm:pt-16 sm:pb-24">
+<div class="mx-auto max-w-7xl px-4 sm:px-6">
+<div class="mx-auto max-w-3xl text-center">
+<div class="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-xs font-semibold text-emerald-800">
+<span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+专为马来西亚销售员 & SME 打造 · 零人工自动交付
+</div>
+<h1 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl sm:leading-tight">
+60 秒生成<span class="bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">大马三语获客文案</span>、WhatsApp 成交话术与专属引流页
+</h1>
+<p class="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg">
+别再用通用 AI 写没人看的“翻译腔”文案。CloseFlow MY 内置大马房产、保险、医美、家居与教育行业高转化语料库，一键输出 EN / BM / 中文内容，直接把客户导流到你的 WhatsApp 成交。
+</p>
+<div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+<button id="heroTryBtn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-slate-900/15 hover:bg-slate-800 transition">
+<i data-lucide="sparkles" class="h-4 w-4 text-emerald-400"></i>
+<span>免费体验 AI 工作台（无需绑卡）</span>
+</button>
+<button id="heroPricingBtn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition">
+<span>查看 RM 99/月 方案</span>
+</button>
+</div>
+<p class="mt-4 text-xs text-slate-500">月度订阅支持信用卡自动扣款 · 年度/早鸟方案支持 FPX 网银一次性付款</p>
+</div>
+<!-- Comparison Grid -->
+<div class="mt-14 grid gap-6 md:grid-cols-2">
+<div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+<div class="mb-4 flex items-center gap-2 text-rose-600">
+<i data-lucide="x-circle" class="h-5 w-5"></i>
+<h3 class="font-bold text-slate-900">普通 AI 工具（ChatGPT 等）</h3>
+</div>
+<ul class="space-y-3 text-sm text-slate-600">
+<li class="flex items-start gap-2.5"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-rose-400 shrink-0"></span>中文像中国大陆书面语，马来语太正式，大马客户一看就划走</li>
+<li class="flex items-start gap-2.5"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-rose-400 shrink-0"></span>只给一段干巴巴的贴文，没有配套的 WhatsApp 追单与异议处理话术</li>
+<li class="flex items-start gap-2.5"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-rose-400 shrink-0"></span>没有引流落地页，广告点进来直接流失，无法沉淀线索</li>
+</ul>
+</div>
+<div class="rounded-2xl border-2 border-emerald-500/40 bg-white p-6 shadow-md shadow-emerald-900/5">
+<div class="mb-4 flex items-center gap-2 text-emerald-600">
+<i data-lucide="check-circle-2" class="h-5 w-5"></i>
+<h3 class="font-bold text-slate-900">CloseFlow MY 本地化成交引擎</h3>
+</div>
+<ul class="space-y-3 text-sm text-slate-700">
+<li class="flex items-start gap-2.5"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0"></span><strong>地道三语混合</strong>：懂大马人的“PM tepi”、"Zero deposit"、"限时优惠"节奏</li>
+<li class="flex items-start gap-2.5"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0"></span><strong>全链路闭环</strong>：广告 Hook + 7 天 WhatsApp 成交剧本一次配齐</li>
+<li class="flex items-start gap-2.5"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0"></span><strong>即用微落地页</strong>：自动生成手机端高转化页面，一键带参数跳转你的 WhatsApp</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<!-- Pricing Section -->
+<div id="pricingSection" class="bg-white py-16 border-t border-slate-200/80">
+<div class="mx-auto max-w-7xl px-4 sm:px-6">
+<div class="text-center max-w-2xl mx-auto">
+<h2 class="text-2xl font-bold text-slate-900 sm:text-3xl">简单透明的订阅定价</h2>
+<p class="mt-2 text-sm text-slate-600">比请一个实习生或外包小编便宜 95%，24 小时随时待命产出</p>
+</div>
+<div class="mt-10 grid gap-6 lg:grid-cols-3">
+<!-- Plan 1 -->
+<div class="rounded-2xl border border-slate-200 bg-slate-50/50 p-6 flex flex-col justify-between">
+<div>
+<h3 class="text-base font-bold text-slate-900">Pro 月度版</h3>
+<p class="mt-1 text-xs text-slate-500">适合个人销售顾问 / 自由职业者</p>
+<div class="mt-4 flex items-baseline gap-1">
+<span class="text-3xl font-extrabold text-slate-900">RM 99</span>
+<span class="text-xs text-slate-500">/ 月</span>
+</div>
+<ul class="mt-6 space-y-2.5 text-sm text-slate-600">
+<li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-emerald-600"></i>每月 200 次三语广告与脚本生成</li>
+<li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-emerald-600"></i>完整 7 天 WhatsApp 成交话术库</li>
+<li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-emerald-600"></i>3 个实时在线微落地页链接</li>
+</ul>
+</div>
+<button data-plan="Pro 月度版 (RM 99/月)" class="select-plan-btn mt-6 w-full rounded-xl border border-slate-300 bg-white py-2.5 text-sm font-semibold text-slate-900 hover:bg-slate-100 transition">
+选择月度版
+</button>
+</div>
+<!-- Plan 2 (Highlighted) -->
+<div class="relative rounded-2xl border-2 border-emerald-600 bg-white p-6 shadow-xl shadow-emerald-900/10 flex flex-col justify-between">
+<div class="absolute -top-3 right-6 rounded-full bg-emerald-600 px-3 py-0.5 text-[11px] font-bold text-white">
+冷启动限量 30 席
+</div>
+<div>
+<h3 class="text-base font-bold text-slate-900">创始早鸟年卡 (Early Bird)</h3>
+<p class="mt-1 text-xs text-slate-500">首年锁价，控成本防 API 倒挂</p>
+<div class="mt-4 flex items-baseline gap-2">
+<span class="text-3xl font-extrabold text-slate-900">RM 299</span>
+<span class="text-xs text-slate-500">/ 首年</span>
+<span class="text-xs text-slate-400 line-through">RM 899</span>
+</div>
+<ul class="mt-6 space-y-2.5 text-sm text-slate-700">
+<li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-emerald-600"></i>每月 150 次 AI 生成额度（锁定首年价）</li>
+<li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-emerald-600"></i>10 个专属微落地页链接</li>
+<li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-emerald-600"></i>每周大马高转化行业模板更新</li>
+<li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-emerald-600"></i>支持 FPX 一次性网银付款（ToyyibPay/Billplz）</li>
+</ul>
+</div>
+<button data-plan="创始早鸟年卡 (RM 299/首年 · 150次/月)" class="select-plan-btn mt-6 w-full rounded-xl bg-emerald-600 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700 transition">
+抢占创始名额
+</button>
+</div>
+<!-- Plan 3 -->
+<div class="rounded-2xl border border-slate-200 bg-slate-50/50 p-6 flex flex-col justify-between">
+<div>
+<h3 class="text-base font-bold text-slate-900">年度商业版</h3>
+<p class="mt-1 text-xs text-slate-500">适合中小微企业 / 销售团队长</p>
+<div class="mt-4 flex items-baseline gap-1">
+<span class="text-3xl font-extrabold text-slate-900">RM 899</span>
+<span class="text-xs text-slate-500">/ 年</span>
+</div>
+<ul class="mt-6 space-y-2.5 text-sm text-slate-600">
+<li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-emerald-600"></i>相当于 RM 75/月（省 24%）</li>
+<li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-emerald-600"></i>无限微落地页 + 团队话术导出</li>
+<li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-emerald-600"></i>可开具马来西亚 SSM 正式发票</li>
+</ul>
+</div>
+<button data-plan="年度商业版 (RM 899/年)" class="select-plan-btn mt-6 w-full rounded-xl border border-slate-300 bg-white py-2.5 text-sm font-semibold text-slate-900 hover:bg-slate-100 transition">
+选择年度版
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= VIEW 2: AI WORKSPACE (INTERACTIVE MVP) ================= -->
+<section id="view-workspace" class="view-section hidden py-6 sm:py-8">
+<div class="mx-auto max-w-7xl px-4 sm:px-6">
+<div class="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+<div>
+<h1 class="text-xl font-bold text-slate-900 sm:text-2xl">CloseFlow AI 获客资产生成器</h1>
+<p class="text-xs text-slate-500 sm:text-sm">选择你的行业与语言偏好，一键产出可直接投放的广告、WhatsApp 话术与微落地页</p>
+</div>
+<div class="inline-flex items-center gap-2 rounded-lg bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-800 border border-emerald-200">
+<i data-lucide="cpu" class="h-3.5 w-3.5"></i>
+<span>交互式成品演示 · 实时渲染</span>
+</div>
+</div>
+<div class="grid gap-6 lg:grid-cols-12">
+<!-- Left: Input Controls (4 cols) -->
+<div class="lg:col-span-4 space-y-4">
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1.5">1. 选择你的行业</label>
+<select id="industryInput" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none">
+<option value="appliance">净水器 / 家居健康电器 (如 Coway/Cuckoo)</option>
+<option value="property">马来西亚房产中介 (Subsale / New Project)</option>
+<option value="insurance">保险与理财规划 (Medical Card / Hibah)</option>
+<option value="aesthetic">医美 / 牙科 / 皮肤管理诊所</option>
+<option value="renovation">室内装修 / 定制橱柜 (ID & Reno)</option>
+</select>
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1.5">2. 目标客户语言风格</label>
+<div class="grid grid-cols-2 gap-2" id="langSelector">
+<button type="button" data-lang="cn" class="lang-btn rounded-xl border border-emerald-600 bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-800">中文 (大马口语)</button>
+<button type="button" data-lang="en" class="lang-btn rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">English (MY)</button>
+<button type="button" data-lang="bm" class="lang-btn rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">Bahasa Melayu</button>
+<button type="button" data-lang="mix" class="lang-btn rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">三语混排套餐</button>
+</div>
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1.5">3. 产品 / 优惠标题</label>
+<input id="offerInput" type="text" value="RM 0 安装费 + 首月免费体验家用净水机" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none" />
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1.5">4. 核心卖点 / 解决什么痛点</label>
+<textarea id="uspInput" rows="3" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none">雪隆区水压不稳发黄、家里有小孩老人、包上门定期换滤芯保养</textarea>
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1.5">5. 你的 WhatsApp 接单号码</label>
+<input id="waInput" type="text" value="601116685466" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none" />
+</div>
+<button id="generateAssetsBtn" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 py-3 text-sm font-semibold text-white shadow-md hover:bg-slate-800 transition">
+<i data-lucide="wand-2" class="h-4 w-4 text-emerald-400"></i>
+<span>60 秒生成全套获客资产</span>
+</button>
+</div>
+</div>
+<!-- Middle: Generated Copy & WhatsApp Scripts (5 cols) -->
+<div class="lg:col-span-5 space-y-4">
+<div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+<!-- Output Sub-tabs -->
+<div class="flex border-b border-slate-200 bg-slate-50/80 px-3 pt-2.5 gap-2">
+<button data-outtab="ads" class="out-tab border-b-2 border-emerald-600 pb-2.5 px-2 text-xs font-bold text-emerald-700">广告与短视频脚本</button>
+<button data-outtab="whatsapp" class="out-tab border-b-2 border-transparent pb-2.5 px-2 text-xs font-semibold text-slate-500 hover:text-slate-800">WhatsApp 7天成交话术</button>
+</div>
+<!-- Ads Tab Content -->
+<div id="out-ads" class="p-5 space-y-4">
+<div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+<div class="flex items-center justify-between mb-2">
+<span class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-800">
+<i data-lucide="megaphone" class="h-3.5 w-3.5 text-blue-600"></i>
+Meta (FB / IG) 高转化广告文案
+</span>
+<button data-copy-target="fbAdText" class="copy-btn inline-flex items-center gap-1 rounded-lg bg-white border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-100">
+<i data-lucide="copy" class="h-3 w-3"></i> 复制
+</button>
+</div>
+<pre id="fbAdText" class="whitespace-pre-wrap font-sans text-xs leading-relaxed text-slate-700"></pre>
+</div>
+<div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+<div class="flex items-center justify-between mb-2">
+<span class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-800">
+<i data-lucide="video" class="h-3.5 w-3.5 text-rose-600"></i>
+TikTok / Reels / 小红书 15秒口播脚本
+</span>
+<button data-copy-target="videoScriptText" class="copy-btn inline-flex items-center gap-1 rounded-lg bg-white border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-100">
+<i data-lucide="copy" class="h-3 w-3"></i> 复制
+</button>
+</div>
+<pre id="videoScriptText" class="whitespace-pre-wrap font-sans text-xs leading-relaxed text-slate-700"></pre>
+</div>
+</div>
+<!-- WhatsApp Scripts Tab Content -->
+<div id="out-whatsapp" class="hidden p-5 space-y-3">
+<div class="rounded-xl border border-emerald-200 bg-emerald-50/40 p-3.5">
+<div class="flex items-center justify-between mb-1.5">
+<span class="text-xs font-bold text-emerald-900">Day 0 · 客户刚点击进来（30秒内破冰）</span>
+<button data-copy-target="waDay0" class="copy-btn rounded-lg bg-white border border-emerald-200 px-2 py-0.5 text-[11px] font-semibold text-emerald-800 hover:bg-emerald-100">复制</button>
+</div>
+<p id="waDay0" class="text-xs leading-relaxed text-slate-700 whitespace-pre-wrap"></p>
+</div>
+<div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+<div class="flex items-center justify-between mb-1.5">
+<span class="text-xs font-bold text-slate-900">异议处理 · 客户嫌贵 / 说“我考虑一下”</span>
+<button data-copy-target="waObjection" class="copy-btn rounded-lg bg-white border border-slate-200 px-2 py-0.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-100">复制</button>
+</div>
+<p id="waObjection" class="text-xs leading-relaxed text-slate-700 whitespace-pre-wrap"></p>
+</div>
+<div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+<div class="flex items-center justify-between mb-1.5">
+<span class="text-xs font-bold text-slate-900">Day 3 · 已读不回激活话术（不讨人厌版）</span>
+<button data-copy-target="waDay3" class="copy-btn rounded-lg bg-white border border-slate-200 px-2 py-0.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-100">复制</button>
+</div>
+<p id="waDay3" class="text-xs leading-relaxed text-slate-700 whitespace-pre-wrap"></p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right: Live Mobile Mini-Landing Page Preview (3 cols) -->
+<div class="lg:col-span-3">
+<div class="sticky top-20">
+<div class="mb-2 flex items-center justify-between px-1">
+<span class="text-xs font-bold text-slate-700">专属微落地页实时预览</span>
+<span class="text-[11px] text-emerald-600 font-semibold">Mobile Ready</span>
+</div>
+<!-- Phone Frame -->
+<div class="mx-auto max-w-[300px] rounded-[2rem] border-[6px] border-slate-900 bg-white p-3 shadow-xl">
+<div class="mx-auto mb-3 h-1.5 w-14 rounded-full bg-slate-200"></div>
+<div class="rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 p-4 text-white">
+<span id="previewBadge" class="inline-block rounded-md bg-emerald-500/20 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">大马本地限时方案</span>
+<h4 id="previewTitle" class="mt-2 text-sm font-bold leading-snug">RM 0 安装费 + 首月免费体验家用净水机</h4>
+<p id="previewUsp" class="mt-2 text-[11px] leading-relaxed text-slate-300">雪隆区水压不稳发黄、家里有小孩老人、包上门定期换滤芯保养</p>
+</div>
+<div class="mt-3 space-y-2 rounded-xl border border-slate-100 bg-slate-50 p-3">
+<p class="text-[11px] font-bold text-slate-800">留下资料，立即获取专属报价：</p>
+<input id="leadNameDemo" type="text" placeholder="您的称呼 (例如: Mr Tan)" class="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs focus:outline-none" />
+<input id="leadAreaDemo" type="text" placeholder="所在地区 (例如: Cheras / PJ)" class="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs focus:outline-none" />
+<button id="previewWaBtn" class="w-full flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-emerald-700 transition">
+<i data-lucide="message-circle" class="h-3.5 w-3.5"></i>
+<span>WhatsApp 立即领取方案</span>
+</button>
+</div>
+<div class="mt-3 flex items-center justify-between text-[10px] text-slate-400 px-1">
+<span>✓ 100% 透明无隐藏费用</span>
+<span>Powered by CloseFlow</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= VIEW 3: CMO REVENUE DASHBOARD ================= -->
+<section id="view-cmo" class="view-section hidden py-6 sm:py-8">
+<div class="mx-auto max-w-7xl px-4 sm:px-6 space-y-6">
+<div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+<div>
+<h1 class="text-xl font-bold text-slate-900 sm:text-2xl">CMO 营收模拟与 90 天利润达成看板</h1>
+<p class="text-xs text-slate-500 sm:text-sm">拖动下方运营杠杆，实时测算如何以零人类员工达成 RM 10,000+/月净利润</p>
+</div>
+<div id="targetStatusBadge" class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-100 px-3.5 py-2 text-xs font-bold text-emerald-800">
+<i data-lucide="target" class="h-4 w-4"></i>
+<span>已达成 RM 10,000+ 净利润目标</span>
+</div>
+</div>
+<!-- KPI Cards -->
+<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+<p class="text-xs font-medium text-slate-500">月度总营收 (MRR)</p>
+<p id="kpiMrr" class="mt-2 text-2xl font-extrabold text-slate-900">RM 15,345</p>
+<p id="kpiUsersSub" class="mt-1 text-xs text-slate-500">155 位活跃付费用户</p>
+</div>
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+<p class="text-xs font-medium text-slate-500">总运营与广告成本</p>
+<p id="kpiCost" class="mt-2 text-2xl font-extrabold text-rose-600">RM 5,345</p>
+<p class="mt-1 text-xs text-slate-500">含 Meta 广告 + API + 支付费率</p>
+</div>
+<div class="rounded-2xl border-2 border-emerald-500/40 bg-emerald-50/40 p-5 shadow-sm">
+<p class="text-xs font-semibold text-emerald-800">预计月度净利润</p>
+<p id="kpiNet" class="mt-2 text-2xl font-extrabold text-emerald-700">RM 10,000</p>
+<p id="kpiMargin" class="mt-1 text-xs font-medium text-emerald-700">净利率 65.2% · 0 员工</p>
+</div>
+<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+<p class="text-xs font-medium text-slate-500">单客获取成本 (CAC) / 回本</p>
+<p id="kpiCac" class="mt-2 text-2xl font-extrabold text-slate-900">RM 140</p>
+<p id="kpiCacSub" class="mt-1 text-xs text-slate-500">约 1.4 个月订阅回本（大马冷流量实测区间）</p>
+</div>
+</div>
+<div class="grid gap-6 lg:grid-cols-12">
+<!-- Sliders (5 cols) -->
+<div class="lg:col-span-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-5">
+<h3 class="text-sm font-bold text-slate-900">调整营销与转化参数</h3>
+<div>
+<div class="flex justify-between text-xs font-semibold mb-1.5">
+<span class="text-slate-700">活跃付费订阅用户数</span>
+<span id="valUsers" class="text-emerald-700">155 人</span>
+</div>
+<input id="rangeUsers" type="range" min="30" max="400" step="5" value="155" class="w-full accent-emerald-600" />
+</div>
+<div>
+<div class="flex justify-between text-xs font-semibold mb-1.5">
+<span class="text-slate-700">客单价 (月费订阅)</span>
+<span id="valPrice" class="text-emerald-700">RM 99</span>
+</div>
+<input id="rangePrice" type="range" min="49" max="199" step="10" value="99" class="w-full accent-emerald-600" />
+</div>
+<div>
+<div class="flex justify-between text-xs font-semibold mb-1.5">
+<span class="text-slate-700">每月 Meta 广告投放预算</span>
+<span id="valAds" class="text-emerald-700">RM 3,500</span>
+</div>
+<input id="rangeAds" type="range" min="500" max="8000" step="250" value="3500" class="w-full accent-emerald-600" />
+</div>
+<div>
+<div class="flex justify-between text-xs font-semibold mb-1.5">
+<span class="text-slate-700">AI API + 服务器固定/弹性开销</span>
+<span id="valInfra" class="text-emerald-700">RM 950</span>
+</div>
+<input id="rangeInfra" type="range" min="300" max="2500" step="50" value="950" class="w-full accent-emerald-600" />
+</div>
+</div>
+<!-- Chart (7 cols) -->
+<div class="lg:col-span-7 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+<div class="mb-3 flex items-center justify-between">
+<h3 class="text-sm font-bold text-slate-900">第 1–6 个月营收与净利润爬坡预测 (RM)</h3>
+<span class="text-[11px] text-slate-400">含前期 30 名创始早鸟年卡现金流</span>
+</div>
+<div class="relative h-64">
+<canvas id="revenueChart"></canvas>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Checkout / Early Access Modal -->
+<div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+<div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-bold text-slate-900">模拟自助结账体验</h3>
+<button id="closeModalBtn" class="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+<i data-lucide="x" class="h-5 w-5"></i>
+</button>
+</div>
+<div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 mb-4">
+<p class="text-xs text-emerald-800 font-medium">已选方案</p>
+<p id="selectedPlanName" class="text-sm font-bold text-emerald-950 mt-0.5">创始早鸟年卡 (RM 299/首年 · 150次/月)</p>
+</div>
+<div class="space-y-3 text-sm">
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1">接收账号与发票的邮箱</label>
+<input id="modalEmail" type="email" placeholder="name@company.com" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none" />
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1">支付方式（FPX 仅限一次性/年卡；月卡仅支持信用卡）</label>
+<div class="grid grid-cols-2 gap-2">
+<div class="rounded-xl border-2 border-emerald-600 bg-emerald-50/50 p-2.5 text-center text-xs font-semibold text-emerald-900">FPX 网银转账</div>
+<div class="rounded-xl border border-slate-200 p-2.5 text-center text-xs font-semibold text-slate-600">Visa / Mastercard</div>
+</div>
+</div>
+</div>
+<button id="confirmDemoPayBtn" class="mt-5 w-full rounded-xl bg-slate-900 py-3 text-sm font-semibold text-white hover:bg-slate-800 transition">
+模拟完成付款并进入 AI 工作台
+</button>
+</div>
+</div>
+<script>
+lucide.createIcons();
+// State
+let currentLang = 'cn';
+// Production Payment Links (replace with your live ToyyibPay / Stripe URLs before deploy)
+const PAYMENT_CONFIG = {
+earlyBirdUrl: "",   // e.g. "https://toyyibpay.com/closeflow-earlybird"
+monthlyUrl: "",     // e.g. "https://buy.stripe.com/your-monthly-link"
+annualUrl: ""       // e.g. "https://toyyibpay.com/closeflow-annual"
+};
+async function tryLiveGeneration(payload) {
+try {
+const res = await fetch('/api/generate', {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify(payload)
+});
+if (!res.ok) return null;
+return await res.json();
+} catch (e) {
+return null;
+}
+}
+let revenueChart = null;
+// Toast Helper
+function showToast(msg) {
+const toast = document.getElementById('toast');
+document.getElementById('toastText').textContent = msg;
+toast.classList.remove('hidden');
+toast.classList.add('flex');
+setTimeout(() => {
+toast.classList.add('hidden');
+toast.classList.remove('flex');
+}, 2400);
+}
+// View Switching
+const navButtons = document.querySelectorAll('.nav-btn');
+const viewSections = document.querySelectorAll('.view-section');
+function switchView(viewName) {
+viewSections.forEach(sec => sec.classList.add('hidden'));
+document.getElementById('view-' + viewName).classList.remove('hidden');
+navButtons.forEach(btn => {
+if (btn.dataset.view === viewName) {
+btn.classList.add('tab-active');
+btn.classList.remove('text-slate-600');
+} else {
+btn.classList.remove('tab-active');
+btn.classList.add('text-slate-600');
+}
+});
+if (viewName === 'cmo') {
+updateDashboard();
+}
+window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+navButtons.forEach(btn => {
+btn.addEventListener('click', () => switchView(btn.dataset.view));
+});
+document.getElementById('headerCtaBtn').addEventListener('click', () => switchView('workspace'));
+document.getElementById('heroTryBtn').addEventListener('click', () => switchView('workspace'));
+document.getElementById('heroPricingBtn').addEventListener('click', () => {
+document.getElementById('pricingSection').scrollIntoView({ behavior: 'smooth' });
+});
+// Modal Logic
+const modal = document.getElementById('checkoutModal');
+document.querySelectorAll('.select-plan-btn').forEach(btn => {
+btn.addEventListener('click', () => {
+document.getElementById('selectedPlanName').textContent = btn.dataset.plan;
+modal.classList.remove('hidden');
+modal.classList.add('flex');
+});
+});
+document.getElementById('closeModalBtn').addEventListener('click', () => {
+modal.classList.add('hidden');
+modal.classList.remove('flex');
+});
+document.getElementById('confirmDemoPayBtn').addEventListener('click', () => {
+const planText = document.getElementById('selectedPlanName').textContent;
+let targetUrl = '';
+if (planText.includes('299')) targetUrl = PAYMENT_CONFIG.earlyBirdUrl;
+else if (planText.includes('899')) targetUrl = PAYMENT_CONFIG.annualUrl;
+else targetUrl = PAYMENT_CONFIG.monthlyUrl;
+if (targetUrl) {
+window.open(targetUrl, '_blank', 'noopener');
+showToast('正在跳转至安全支付页面...');
+return;
+}
+modal.classList.add('hidden');
+modal.classList.remove('flex');
+showToast('模拟开通成功！已为你解锁 AI 工作台');
+switchView('workspace');
+});
+// Output Sub-tabs
+document.querySelectorAll('.out-tab').forEach(tab => {
+tab.addEventListener('click', () => {
+const target = tab.dataset.outtab;
+document.querySelectorAll('.out-tab').forEach(t => {
+t.classList.remove('border-emerald-600', 'text-emerald-700', 'font-bold');
+t.classList.add('border-transparent', 'text-slate-500', 'font-semibold');
+});
+tab.classList.add('border-emerald-600', 'text-emerald-700', 'font-bold');
+tab.classList.remove('border-transparent', 'text-slate-500', 'font-semibold');
+document.getElementById('out-ads').classList.toggle('hidden', target !== 'ads');
+document.getElementById('out-whatsapp').classList.toggle('hidden', target !== 'whatsapp');
+});
+});
+// Copy to Clipboard
+document.querySelectorAll('.copy-btn').forEach(btn => {
+btn.addEventListener('click', () => {
+const text = document.getElementById(btn.dataset.copyTarget).textContent;
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text).then(() => showToast('文案已复制，可直接粘贴使用'));
+} else {
+const ta = document.createElement('textarea');
+ta.value = text;
+document.body.appendChild(ta);
+ta.select();
+try { document.execCommand('copy'); } catch (e) {}
+document.body.removeChild(ta);
+showToast('文案已复制，可直接粘贴使用');
+}
+});
+});
+// Language Buttons
+document.querySelectorAll('.lang-btn').forEach(btn => {
+btn.addEventListener('click', () => {
+currentLang = btn.dataset.lang;
+document.querySelectorAll('.lang-btn').forEach(b => {
+b.classList.remove('border-emerald-600', 'bg-emerald-50', 'text-emerald-800');
+b.classList.add('border-slate-200', 'bg-white', 'text-slate-600');
+});
+btn.classList.add('border-emerald-600', 'bg-emerald-50', 'text-emerald-800');
+btn.classList.remove('border-slate-200', 'bg-white', 'text-slate-600');
+generateAssets();
+});
+});
+// Industry Presets
+const industryPresets = {
+appliance: {
+offer: 'RM 0 安装费 + 首月免费体验家用净水机',
+usp: '雪隆区水压不稳发黄、家里有小孩老人、包上门定期换滤芯保养',
+badge: '家居健康 · 限时免安装费'
+},
+property: {
+offer: 'Cheras / Semenyih 0 头期可入住新盘（月供仅 RM 1,450 起）',
+usp: '靠近 MRT 站、免律师费与印花税、适合首购族与年轻家庭',
+badge: '精选房产 · 免费计算贷款资格'
+},
+insurance: {
+offer: '全家医药卡方案评估（每天不到 RM 5，百万住院保障）',
+usp: '覆盖私人医院急诊、无年度限额、协助对比现有保单避免重复买贵',
+badge: '保障规划 · 1对1保单健检'
+},
+aesthetic: {
+offer: '首次体验皮秒祛斑 / 深层洁肤仅 RM 138（原价 RM 380）',
+usp: 'KKM 认证医生团队、无硬性推销、KL/PJ 门店周末照常营业',
+badge: '专业医美 · 新客体验价'
+},
+renovation: {
+offer: '新屋拿钥匙全屋定制橱柜套餐（免费上门量尺 + 3D 效果图）',
+usp: '防潮铝制/E1 板材可选、工期准时写进合约、无隐藏加价',
+badge: '室内定制 · 免费 3D 报价'
+}
+};
+document.getElementById('industryInput').addEventListener('change', (e) => {
+const preset = industryPresets[e.target.value];
+if (preset) {
+document.getElementById('offerInput').value = preset.offer;
+document.getElementById('uspInput').value = preset.usp;
+generateAssets();
+}
+});
+function generateAssets() {
+const ind = document.getElementById('industryInput').value;
+const offer = document.getElementById('offerInput').value.trim() || '限时专属优惠方案';
+const usp = document.getElementById('uspInput').value.trim() || '专业服务、透明报价';
+const badge = (industryPresets[ind] && industryPresets[ind].badge) || '大马本地限时方案';
+// Update Mobile Preview
+document.getElementById('previewBadge').textContent = badge;
+document.getElementById('previewTitle').textContent = offer;
+document.getElementById('previewUsp').textContent = usp;
+let fbAd = '', videoScript = '', d0 = '', obj = '', d3 = '';
+if (currentLang === 'cn') {
+fbAd = ⁠【不要再多花冤枉钱了！】\n\n最近很多顾客都在问：${offer} 到底值不值得拿？\n\n如果你也面对这些问题：\n👉 ${usp}\n\n现在只要通过下方链接留下地区，我们直接安排专人发你完整对比表和实拍案例，完全免费咨询，不合适绝不硬推！\n\n👇 点击下方 WhatsApp 按钮，回复“了解”马上看详情：⁠;
+videoScript = ⁠【0-3秒黄金开头】：如果你住在雪隆区，正打算找这方面服务，先别急着下单！\n【3-10秒痛点】：很多人踩坑就是因为忽略了「${usp}」。\n【10-15秒行动指令】：现在我们刚好有「${offer}」，点击主页链接 WhatsApp 我，直接发你透明报价单。⁠;
+d0 = ⁠Hi 您好！我是负责跟进您刚才看到的「${offer}」顾问。请问您目前是在哪个地区（例如 Cheras / PJ / Semenyih）呢？我先发一份最适合您预算的懒人包给您看，不用有压力 😊⁠;
+obj = ⁠完全明白！很多顾客一开始也觉得要先对比清楚。其实我们这套方案最大差别在于「${usp}」，把长期隐藏开销省下来。这样吧，我先发 2 个同区顾客的真实案例给您参考，您看完再决定，OK 吗？⁠;
+d3 = ⁠Hi 早安！怕您这几天忙忘记了，刚好这个月「${offer}」的名额只剩最后几位。如果您还需要我帮您保留优先评估名额，随时回我一个“1”就可以啦 👍⁠;
+} else if (currentLang === 'en') {
+fbAd = ⁠[KL &amp; Selangor Residents] Stop overpaying for mediocre results!\n\nLooking for: ${offer}?\n\nWhy locals choose us:\n✅ ${usp}\n✅ 100% transparent quotation, zero hidden charges\n\nTap the WhatsApp button below and send &quot;INFO&quot; to get your personalized breakdown in 2 minutes!⁠;
+videoScript = ⁠[0-3s Hook]: Wait—before you sign anything in Malaysia, check this out first!\n[3-10s Value]: Most people miss out because of: ${usp}.\n[10-15s CTA]: Grab our &quot;${offer}&quot; promo this week—click the link in bio to WhatsApp me directly.⁠;
+d0 = ⁠Hi there! Thanks for reaching out about &quot;${offer}&quot;. May I know which area you&#39;re based in (e.g. KL, PJ, Subang)? I&#39;ll send over the exact breakdown so you can compare easily 😊⁠;
+obj = ⁠Totally understand! It&#39;s smart to compare first. What makes our package different is: ${usp}. Let me share 2 quick local case studies with you—no pressure at all!⁠;
+d3 = ⁠Hey! Just checking in—our &quot;${offer}&quot; promo slots are filling up fast this week. Let me know if you&#39;d like me to hold a free slot for you to review 👍⁠;
+} else if (currentLang === 'bm') {
+fbAd = ⁠[WARGA KL &amp; SELANGOR] Jangan tersalah pilih lagi!\n\nTengah cari: ${offer}?\n\nKenapa ramai pelanggan puas hati:\n✅ ${usp}\n✅ Harga telus, tiada caj tersembunyi\n\nTekan butang WhatsApp di bawah sekarang untuk semak kelayakan &amp; sebut harga percuma!⁠;
+videoScript = ⁠[0-3s Hook]: Kejap! Sebelum anda buat keputusan, tengok dulu tawaran ni.\n[3-10s Isi]: Ramai yang terlepas pandang sebab: ${usp}.\n[10-15s CTA]: Sekarang ada promosi &quot;${offer}&quot;. Tekan link di bio untuk terus WhatsApp saya!⁠;
+d0 = ⁠Salam &amp; Hai! Terima kasih kerana berminat dengan &quot;${offer}&quot;. Boleh tahu anda dari kawasan mana sekarang? Saya kongsikan info lengkap supaya mudah anda buat perbandingan 😊⁠;
+obj = ⁠Faham sangat! Memang elok bandingkan dulu. Bezanya pakej kami fokus pada: ${usp}. Saya kongsikan contoh pelanggan sekitar kawasan anda dulu ya, tiada paksaan!⁠;
+d3 = ⁠Hai, selamat pagi! Sekadar follow up ringkas—kuota promosi &quot;${offer}&quot; untuk minggu ini dah hampir penuh. Kalau masih berminat nak semak, balas &quot;YA&quot; je ya 👍⁠;
+} else {
+fbAd = ⁠【EN / BM / 中文 三语通用投放模板】\n\n🔥 ${offer}\n✅ ${usp}\n\n(CN) 想了解透明报价直接 WhatsApp 我，绝不硬销！\n(EN) Tap WhatsApp below for a free 2-min comparison!\n(BM) Tekan WhatsApp di bawah untuk semakan percuma!⁠;
+videoScript = ⁠[Hook] Don&#39;t scroll! 3 秒看懂为什么大马人都选：${offer}\n[Body] ${usp}\n[CTA] PM / WhatsApp &quot;INFO&quot; sekarang!⁠;
+d0 = ⁠Hi! Thanks for your enquiry on &quot;${offer}&quot; / 感谢您的咨询！请问您目前在哪个地区呢？Boleh saya tahu kawasan anda?⁠;
+obj = ⁠No worries at all! 您先慢慢对比，我先发您一份同区案例和透明价格表，有问题随时问我 😊⁠;
+d3 = ⁠Hi! Just a quick follow up on &quot;${offer}&quot;. 这个月的名额快满了，需要帮您保留优先名额吗？👍⁠;
+}
+document.getElementById('fbAdText').textContent = fbAd;
+document.getElementById('videoScriptText').textContent = videoScript;
+document.getElementById('waDay0').textContent = d0;
+document.getElementById('waObjection').textContent = obj;
+document.getElementById('waDay3').textContent = d3;
+}
+document.getElementById('generateAssetsBtn').addEventListener('click', async () => {
+const btn = document.getElementById('generateAssetsBtn');
+const originalHtml = btn.innerHTML;
+btn.disabled = true;
+btn.innerHTML = '<span>正在调用 AI 引擎生成...</span>';
+const payload = {
+industry: document.getElementById('industryInput').value,
+language: currentLang,
+offer: document.getElementById('offerInput').value.trim(),
+usp: document.getElementById('uspInput').value.trim()
+};
+const liveData = await tryLiveGeneration(payload);
+if (liveData && liveData.fbAd) {
+document.getElementById('fbAdText').textContent = liveData.fbAd;
+document.getElementById('videoScriptText').textContent = liveData.videoScript || '';
+document.getElementById('waDay0').textContent = liveData.waDay0 || '';
+document.getElementById('waObjection').textContent = liveData.waObjection || '';
+document.getElementById('waDay3').textContent = liveData.waDay3 || '';
+document.getElementById('previewTitle').textContent = payload.offer || '限时专属优惠方案';
+document.getElementById('previewUsp').textContent = payload.usp || '专业服务、透明报价';
+showToast('已通过实时 AI 引擎生成定制资产！');
+} else {
+generateAssets();
+showToast('已更新全套三语文案、话术与微落地页！');
+}
+btn.disabled = false;
+btn.innerHTML = originalHtml;
+});
+// Live Preview WhatsApp Button
+document.getElementById('previewWaBtn').addEventListener('click', () => {
+const name = document.getElementById('leadNameDemo').value.trim() || '顾客';
+const area = document.getElementById('leadAreaDemo').value.trim() || '雪隆区';
+const offer = document.getElementById('offerInput').value.trim();
+const waNum = document.getElementById('waInput').value.replace(/\D/g, '') || '601116685466';
+const msg = encodeURIComponent(⁠Hi! 我是 ${name} (来自 ${area})，我想了解「${offer}」。⁠);
+showToast(⁠已生成跳转链接: wa.me/${waNum}⁠);
+window.open(⁠https://wa.me/${waNum}?text=${msg}⁠, '_blank', 'noopener');
+});
+// CMO Dashboard Calculations & Chart
+function updateDashboard() {
+const users = parseInt(document.getElementById('rangeUsers').value, 10);
+const price = parseInt(document.getElementById('rangePrice').value, 10);
+const ads = parseInt(document.getElementById('rangeAds').value, 10);
+const infra = parseInt(document.getElementById('rangeInfra').value, 10);
+document.getElementById('valUsers').textContent = users + ' 人';
+document.getElementById('valPrice').textContent = 'RM ' + price;
+document.getElementById('valAds').textContent = 'RM ' + ads.toLocaleString();
+document.getElementById('valInfra').textContent = 'RM ' + infra.toLocaleString();
+const mrr = users * price;
+const gatewayFee = Math.round(mrr * 0.03 + users * 1);
+const toolsCost = 295;
+const totalCost = ads + infra + gatewayFee + toolsCost;
+const netProfit = mrr - totalCost;
+const margin = mrr > 0 ? ((netProfit / mrr) * 100).toFixed(1) : '0.0';
+const estimatedMonthlyNewUsers = Math.max(1, Math.round(users * 0.16));
+const cac = Math.round(ads / estimatedMonthlyNewUsers);
+const paybackMonths = price > 0 ? (cac / price).toFixed(1) : "0.0";
+document.getElementById('kpiMrr').textContent = 'RM ' + mrr.toLocaleString();
+document.getElementById('kpiUsersSub').textContent = users + ' 位活跃付费用户';
+document.getElementById('kpiCost').textContent = 'RM ' + totalCost.toLocaleString();
+document.getElementById('kpiNet').textContent = 'RM ' + netProfit.toLocaleString();
+document.getElementById('kpiMargin').textContent = ⁠净利率 ${margin}% · 0 员工⁠;
+document.getElementById('kpiCac').textContent = 'RM ' + cac;
+document.getElementById('kpiCacSub').textContent = ⁠约 ${paybackMonths} 个月订阅回本（按每月新增 ${estimatedMonthlyNewUsers} 付费客测算）⁠;
+const badge = document.getElementById('targetStatusBadge');
+if (netProfit >= 10000) {
+badge.className = 'inline-flex items-center gap-1.5 rounded-xl bg-emerald-100 px-3.5 py-2 text-xs font-bold text-emerald-800';
+badge.innerHTML = '<i data-lucide="target" class="h-4 w-4"></i><span>已达成 RM 10,000+ 净利润目标</span>';
+} else {
+badge.className = 'inline-flex items-center gap-1.5 rounded-xl bg-amber-100 px-3.5 py-2 text-xs font-bold text-amber-800';
+badge.innerHTML = ⁠&lt;i data-lucide=&quot;alert-circle&quot; class=&quot;h-4 w-4&quot;&gt;&lt;/i&gt;&lt;span&gt;距离 RM 10k 目标还差 RM ${(10000 - netProfit).toLocaleString()}&lt;/span&gt;⁠;
+}
+lucide.createIcons();
+// 6-month projection curve
+const m1Rev = Math.round(mrr * 0.18 + 4500);
+const m2Rev = Math.round(mrr * 0.55 + 4500);
+const m3Rev = mrr;
+const m4Rev = Math.round(mrr * 1.25);
+const m5Rev = Math.round(mrr * 1.48);
+const m6Rev = Math.round(mrr * 1.72);
+const m1Net = m1Rev - Math.round(totalCost * 0.85);
+const m2Net = m2Rev - Math.round(totalCost * 0.95);
+const m3Net = netProfit;
+const m4Net = m4Rev - Math.round(totalCost * 1.1);
+const m5Net = m5Rev - Math.round(totalCost * 1.18);
+const m6Net = m6Rev - Math.round(totalCost * 1.25);
+const ctx = document.getElementById('revenueChart').getContext('2d');
+if (revenueChart) {
+revenueChart.data.datasets[0].data = [m1Rev, m2Rev, m3Rev, m4Rev, m5Rev, m6Rev];
+revenueChart.data.datasets[1].data = [m1Net, m2Net, m3Net, m4Net, m5Net, m6Net];
+revenueChart.update();
+} else {
+revenueChart = new Chart(ctx, {
+type: 'line',
+data: {
+labels: ['第1个月(冷启动)', '第2个月(漏斗跑通)', '第3个月(稳态达标)', '第4个月', '第5个月', '第6个月'],
+datasets: [
+{
+label: '月度总营收 (RM)',
+data: [m1Rev, m2Rev, m3Rev, m4Rev, m5Rev, m6Rev],
+borderColor: '#0f172a',
+backgroundColor: 'rgba(15, 23, 42, 0.06)',
+borderWidth: 2.5,
+tension: 0.35,
+fill: true
+},
+{
+label: '月度净利润 (RM)',
+data: [m1Net, m2Net, m3Net, m4Net, m5Net, m6Net],
+borderColor: '#059669',
+backgroundColor: 'rgba(5, 150, 105, 0.12)',
+borderWidth: 3,
+tension: 0.35,
+fill: true
+}
+]
+},
+options: {
+responsive: true,
+maintainAspectRatio: false,
+plugins: {
+legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }
+},
+scales: {
+y: {
+beginAtZero: true,
+ticks: {
+callback: (val) => 'RM ' + val.toLocaleString(),
+font: { size: 11 }
+}
+},
+x: {
+ticks: { font: { size: 11 } }
+}
+}
+}
+});
+}
+}
+['rangeUsers', 'rangePrice', 'rangeAds', 'rangeInfra'].forEach(id => {
+document.getElementById(id).addEventListener('input', updateDashboard);
+});
+// Initialize default assets on load
+generateAssets();
+</script>
+</body>
+</html>
