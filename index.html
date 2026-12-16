@@ -1,930 +1,1007 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>CloseFlow MY — Malaysian Trilingual AI Sales & WhatsApp Closing Engine</title>
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<style>
-body {
-font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-background-color: #f8fafc;
-color: #0f172a;
-}
-.tab-active {
-background-color: #0f172a;
-color: #ffffff;
-}
-.ui-lang-active {
-background-color: #059669;
-color: #ffffff;
-}
-</style>
-</head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-200 selection:text-emerald-950">
-<!-- Toast Notification -->
-<div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-xl transition-all">
-<i data-lucide="check-circle-2" class="h-4 w-4 text-emerald-400"></i>
-<span id="toastText">Copied to clipboard</span>
-</div>
-<!-- Top Navigation -->
-<header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
-<div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-3 sm:px-6">
-<div class="flex items-center gap-2.5">
-<div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-sm">
-<i data-lucide="zap" class="h-5 w-5"></i>
-</div>
-<div>
-<div class="flex items-center gap-1.5">
-<span class="text-base font-bold tracking-tight text-slate-900">CloseFlow</span>
-<span class="rounded-md bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-800">MY</span>
-</div>
-<p data-i18n="tagline" class="hidden text-[11px] text-slate-500 sm:block">Trilingual AI Ads × WhatsApp Closing Engine</p>
-</div>
-</div>
-<!-- View Switcher -->
-<nav class="flex items-center gap-1 rounded-xl bg-slate-100 p-1">
-<button data-view="landing" class="nav-btn tab-active flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition sm:px-3 sm:text-sm">
-<i data-lucide="layout" class="h-3.5 w-3.5"></i>
-<span data-i18n="navHome">Overview</span>
-</button>
-<button data-view="workspace" class="nav-btn flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 transition sm:px-3 sm:text-sm">
-<i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
-<span data-i18n="navWorkspace">AI Studio</span>
-</button>
-<button data-view="cmo" class="nav-btn flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 transition sm:px-3 sm:text-sm">
-<i data-lucide="trending-up" class="h-3.5 w-3.5"></i>
-<span data-i18n="navCmo">ROI Planner</span>
-</button>
-</nav>
-<!-- UI Language Switcher + CTA -->
-<div class="flex items-center gap-2">
-<div class="flex items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-[11px] font-bold">
-<button data-uilang="en" class="ui-lang-btn ui-lang-active rounded-md px-2 py-1 transition">EN</button>
-<button data-uilang="cn" class="ui-lang-btn rounded-md px-2 py-1 text-slate-600 hover:text-slate-900 transition">中文</button>
-<button data-uilang="bm" class="ui-lang-btn rounded-md px-2 py-1 text-slate-600 hover:text-slate-900 transition">BM</button>
-</div>
-<button id="headerCtaBtn" class="hidden rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-emerald-700 transition md:inline-flex md:items-center md:gap-1.5">
-<span data-i18n="ctaTryFree">Try Free Now</span>
-<i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
-</button>
-</div>
-</div>
-</header>
-<!-- MAIN CONTENT -->
-<main class="flex-1">
-<!-- ================= VIEW 1: LANDING PAGE ================= -->
-<section id="view-landing" class="view-section">
-<!-- Hero -->
-<div class="relative overflow-hidden bg-gradient-to-b from-white via-emerald-50/40 to-slate-50 pt-12 pb-16 sm:pt-16 sm:pb-24">
-<div class="mx-auto max-w-7xl px-4 sm:px-6">
-<div class="mx-auto max-w-3xl text-center">
-<div class="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-xs font-semibold text-emerald-800">
-<span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
-<span data-i18n="heroBadge">Built for Malaysian Sales Pros & SMEs · Zero Meta Per-Message Fees</span>
-</div>
-<h1 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl sm:leading-tight">
-<span data-i18n="heroTitle1">Generate </span><span data-i18n="heroTitleHighlight" class="bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">Malaysian Trilingual Ads</span><span data-i18n="heroTitle2">, WhatsApp Closing Scripts & Mini-Landing Pages in 60s</span>
-</h1>
-<p data-i18n="heroDesc" class="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg">
-Stop losing leads with robotic AI copy. CloseFlow MY speaks natural Malaysian English, Bahasa Melayu & Chinese—pairing high-converting hooks with 7-day WhatsApp follow-up scripts and instant mobile lead pages.
-</p>
-<div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-<button id="heroTryBtn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-slate-900/15 hover:bg-slate-800 transition">
-<i data-lucide="sparkles" class="h-4 w-4 text-emerald-400"></i>
-<span data-i18n="heroBtnPrimary">Try AI Studio Free (No Card Needed)</span>
-</button>
-<button id="heroPricingBtn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition">
-<span data-i18n="heroBtnSecondary">View RM 299/yr Early Bird</span>
-</button>
-</div>
-<p data-i18n="heroSubNote" class="mt-4 text-xs text-slate-500">Monthly plans via Credit/Debit Card · Annual & Early Bird plans via FPX Online Banking</p>
-</div>
-<!-- Comparison Grid -->
-<div class="mt-14 grid gap-6 md:grid-cols-2">
-<div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-<div class="mb-4 flex items-center gap-2 text-rose-600">
-<i data-lucide="x-circle" class="h-5 w-5"></i>
-<h3 data-i18n="compOldTitle" class="font-bold text-slate-900">Generic AI Tools & Heavy APIs</h3>
-</div>
-<ul class="space-y-3 text-sm text-slate-600">
-<li class="flex items-start gap-2.5"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-rose-400 shrink-0"></span><span data-i18n="compOld1">Stiff, textbook English/BM/Chinese that Malaysian prospects scroll right past</span></li>
-<li class="flex items-start gap-2.5"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-rose-400 shrink-0"></span><span data-i18n="compOld2">Only outputs a raw post—no WhatsApp objection-handling or blue-tick revival scripts</span></li>
-<li class="flex items-start gap-2.5"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-rose-400 shrink-0"></span><span data-i18n="compOld3">Heavy WhatsApp API platforms cost RM 150–1,200/mo plus Meta per-message charges</span></li>
-</ul>
-</div>
-<div class="rounded-2xl border-2 border-emerald-500/40 bg-white p-6 shadow-md shadow-emerald-900/5">
-<div class="mb-4 flex items-center gap-2 text-emerald-600">
-<i data-lucide="check-circle-2" class="h-5 w-5"></i>
-<h3 data-i18n="compNewTitle" class="font-bold text-slate-900">CloseFlow MY Closing Engine</h3>
-</div>
-<ul class="space-y-3 text-sm text-slate-700">
-<li class="flex items-start gap-2.5"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0"></span><span data-i18n="compNew1"><strong>Native Malaysian Trilingual</strong>: Natural EN / BM / CN tone tailored for KL, Selangor, Penang & JB buyers</span></li>
-<li class="flex items-start gap-2.5"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0"></span><span data-i18n="compNew2"><strong>Full Funnel in 1 Click</strong>: Meta Ad + 15s Reels/TikTok Script + 7-Day WhatsApp Closing Playbook</span></li>
-<li class="flex items-start gap-2.5"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0"></span><span data-i18n="compNew3"><strong>Works with Free WhatsApp Business</strong>: Instant mobile lead page with pre-filled WhatsApp routing—RM 0 message fees</span></li>
-</ul>
-</div>
-</div>
-</div>
-</div>
-<!-- Pricing Section -->
-<div id="pricingSection" class="bg-white py-16 border-t border-slate-200/80">
-<div class="mx-auto max-w-7xl px-4 sm:px-6">
-<div class="text-center max-w-2xl mx-auto">
-<h2 data-i18n="pricingTitle" class="text-2xl font-bold text-slate-900 sm:text-3xl">Simple, Transparent Pricing</h2>
-<p data-i18n="pricingSub" class="mt-2 text-sm text-slate-600">Less than RM 1/day—95% cheaper than hiring a freelancer or marketing agency</p>
-</div>
-<div class="mt-10 grid gap-6 lg:grid-cols-3">
-<!-- Plan 1 -->
-<div class="rounded-2xl border border-slate-200 bg-slate-50/50 p-6 flex flex-col justify-between">
-<div>
-<h3 data-i18n="plan1Title" class="text-base font-bold text-slate-900">Pro Monthly</h3>
-<p data-i18n="plan1Sub" class="mt-1 text-xs text-slate-500">For solo sales advisors & freelancers</p>
-<div class="mt-4 flex items-baseline gap-1">
-<span class="text-3xl font-extrabold text-slate-900">RM 99</span>
-<span data-i18n="perMonth" class="text-xs text-slate-500">/ month</span>
-</div>
-<ul class="mt-6 space-y-2.5 text-sm text-slate-600">
-<li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-emerald-600"></i><span data-i18n="plan1F1">200 trilingual AI generations / month</span></li>
-<li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-emerald-600"></i><span data-i18n="plan1F2">Full 7-day WhatsApp closing script library</span></li>
-<li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-emerald-600"></i><span data-i18n="plan1F3">3 live mobile mini-landing page links</span></li>
-</ul>
-</div>
-<button data-plan="Pro Monthly (RM 99/mo)" data-i18n="plan1Btn" class="select-plan-btn mt-6 w-full rounded-xl border border-slate-300 bg-white py-2.5 text-sm font-semibold text-slate-900 hover:bg-slate-100 transition">
-Choose Monthly
-</button>
-</div>
-<!-- Plan 2 (Highlighted) -->
-<div class="relative rounded-2xl border-2 border-emerald-600 bg-white p-6 shadow-xl shadow-emerald-900/10 flex flex-col justify-between">
-<div data-i18n="plan2Badge" class="absolute -top-3 right-6 rounded-full bg-emerald-600 px-3 py-0.5 text-[11px] font-bold text-white">
-First 30 Founding Spots
-</div>
-<div>
-<h3 data-i18n="plan2Title" class="text-base font-bold text-slate-900">Founding Early Bird (Annual)</h3>
-<p data-i18n="plan2Sub" class="mt-1 text-xs text-slate-500">Lock in Year-1 founding rate (RM 25/mo equiv.)</p>
-<div class="mt-4 flex items-baseline gap-2">
-<span class="text-3xl font-extrabold text-slate-900">RM 299</span>
-<span data-i18n="perFirstYear" class="text-xs text-slate-500">/ 1st year</span>
-<span class="text-xs text-slate-400 line-through">RM 899</span>
-</div>
-<ul class="mt-6 space-y-2.5 text-sm text-slate-700">
-<li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-emerald-600"></i><span data-i18n="plan2F1">150 AI generations / month (locked for 12 months)</span></li>
-<li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-emerald-600"></i><span data-i18n="plan2F2">10 custom mobile mini-landing pages</span></li>
-<li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-emerald-600"></i><span data-i18n="plan2F3">Weekly Malaysian high-converting script updates</span></li>
-<li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-emerald-600"></i><span data-i18n="plan2F4">One-time FPX / DuitNow payment (no auto-charge)</span></li>
-</ul>
-</div>
-<button data-plan="Founding Early Bird (RM 299/1st yr · 150 gen/mo)" data-i18n="plan2Btn" class="select-plan-btn mt-6 w-full rounded-xl bg-emerald-600 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700 transition">
-Claim Founding Spot
-</button>
-</div>
-<!-- Plan 3 -->
-<div class="rounded-2xl border border-slate-200 bg-slate-50/50 p-6 flex flex-col justify-between">
-<div>
-<h3 data-i18n="plan3Title" class="text-base font-bold text-slate-900">Business Annual</h3>
-<p data-i18n="plan3Sub" class="mt-1 text-xs text-slate-500">For SMEs & sales team leaders</p>
-<div class="mt-4 flex items-baseline gap-1">
-<span class="text-3xl font-extrabold text-slate-900">RM 899</span>
-<span data-i18n="perYear" class="text-xs text-slate-500">/ year</span>
-</div>
-<ul class="mt-6 space-y-2.5 text-sm text-slate-600">
-<li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-emerald-600"></i><span data-i18n="plan3F1">RM 75/mo equivalent (save 24%)</span></li>
-<li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-emerald-600"></i><span data-i18n="plan3F2">Unlimited landing pages + team script export</span></li>
-<li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-emerald-600"></i><span data-i18n="plan3F3">Official Malaysian SSM business invoice</span></li>
-</ul>
-</div>
-<button data-plan="Business Annual (RM 899/yr)" data-i18n="plan3Btn" class="select-plan-btn mt-6 w-full rounded-xl border border-slate-300 bg-white py-2.5 text-sm font-semibold text-slate-900 hover:bg-slate-100 transition">
-Choose Annual
-</button>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- ================= VIEW 2: AI WORKSPACE ================= -->
-<section id="view-workspace" class="view-section hidden py-6 sm:py-8">
-<div class="mx-auto max-w-7xl px-4 sm:px-6">
-<div class="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-<div>
-<h1 data-i18n="wsTitle" class="text-xl font-bold text-slate-900 sm:text-2xl">CloseFlow AI Sales Asset Studio</h1>
-<p data-i18n="wsSub" class="text-xs text-slate-500 sm:text-sm">Pick your industry and target customer language to generate ready-to-run ads, WhatsApp scripts & a mobile lead page</p>
-</div>
-<div class="inline-flex items-center gap-2 rounded-lg bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-800 border border-emerald-200">
-<i data-lucide="cpu" class="h-3.5 w-3.5"></i>
-<span data-i18n="wsLiveBadge">Live AI Engine · Instant Preview</span>
-</div>
-</div>
-<div class="grid gap-6 lg:grid-cols-12">
-<!-- Left: Input Controls (4 cols) -->
-<div class="lg:col-span-4 space-y-4">
-<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">
-<div>
-<label data-i18n="lblIndustry" class="block text-xs font-semibold text-slate-700 mb-1.5">1. Select Your Industry</label>
-<select id="industryInput" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none">
-<option value="appliance">Home Appliances / Water Purifier (e.g. Coway/Cuckoo)</option>
-<option value="property">Malaysia Real Estate (Subsale / New Project)</option>
-<option value="insurance">Insurance & Takaful (Medical Card / Hibah)</option>
-<option value="aesthetic">Aesthetic / Dental / Skincare Clinic</option>
-<option value="renovation">Interior Design & Custom Renovation</option>
-</select>
-</div>
-<div>
-<label data-i18n="lblTargetLang" class="block text-xs font-semibold text-slate-700 mb-1.5">2. Output Copy Language</label>
-<div class="grid grid-cols-2 gap-2" id="langSelector">
-<button type="button" data-lang="en" class="lang-btn rounded-xl border border-emerald-600 bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-800">English (MY)</button>
-<button type="button" data-lang="cn" class="lang-btn rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">中文 (大马口语)</button>
-<button type="button" data-lang="bm" class="lang-btn rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">Bahasa Melayu</button>
-<button type="button" data-lang="mix" class="lang-btn rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">EN + BM + 中文</button>
-</div>
-</div>
-<div>
-<label data-i18n="lblOffer" class="block text-xs font-semibold text-slate-700 mb-1.5">3. Product / Promo Headline</label>
-<input id="offerInput" type="text" value="RM 0 Installation + Free 1st Month Home Water Purifier" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none" />
-</div>
-<div>
-<label data-i18n="lblUsp" class="block text-xs font-semibold text-slate-700 mb-1.5">4. Key Selling Points / Pain Points</label>
-<textarea id="uspInput" rows="3" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none">Yellowish Klang Valley tap water, safe for kids & elderly, free scheduled filter service included</textarea>
-</div>
-<div>
-<label data-i18n="lblWa" class="block text-xs font-semibold text-slate-700 mb-1.5">5. Your WhatsApp Number (with 60)</label>
-<input id="waInput" type="text" value="601116685466" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none" />
-</div>
-<button id="generateAssetsBtn" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 py-3 text-sm font-semibold text-white shadow-md hover:bg-slate-800 transition">
-<i data-lucide="wand-2" class="h-4 w-4 text-emerald-400"></i>
-<span data-i18n="btnGenerate">Generate Full Sales Pack (60s)</span>
-</button>
-</div>
-</div>
-<!-- Middle: Generated Copy & WhatsApp Scripts (5 cols) -->
-<div class="lg:col-span-5 space-y-4">
-<div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
-<!-- Output Sub-tabs -->
-<div class="flex border-b border-slate-200 bg-slate-50/80 px-3 pt-2.5 gap-2">
-<button data-outtab="ads" data-i18n="tabAds" class="out-tab border-b-2 border-emerald-600 pb-2.5 px-2 text-xs font-bold text-emerald-700">Ad Copy & Video Script</button>
-<button data-outtab="whatsapp" data-i18n="tabWa" class="out-tab border-b-2 border-transparent pb-2.5 px-2 text-xs font-semibold text-slate-500 hover:text-slate-800">7-Day WhatsApp Scripts</button>
-</div>
-<!-- Ads Tab Content -->
-<div id="out-ads" class="p-5 space-y-4">
-<div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
-<div class="flex items-center justify-between mb-2">
-<span class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-800">
-<i data-lucide="megaphone" class="h-3.5 w-3.5 text-blue-600"></i>
-<span data-i18n="lblFbAd">Meta (FB / IG) Ad Copy</span>
-</span>
-<button data-copy-target="fbAdText" class="copy-btn inline-flex items-center gap-1 rounded-lg bg-white border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-100">
-<i data-lucide="copy" class="h-3 w-3"></i> <span data-i18n="btnCopy">Copy</span>
-</button>
-</div>
-<pre id="fbAdText" class="whitespace-pre-wrap font-sans text-xs leading-relaxed text-slate-700"></pre>
-</div>
-<div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
-<div class="flex items-center justify-between mb-2">
-<span class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-800">
-<i data-lucide="video" class="h-3.5 w-3.5 text-rose-600"></i>
-<span data-i18n="lblVideo">TikTok / Reels / XHS 15s Script</span>
-</span>
-<button data-copy-target="videoScriptText" class="copy-btn inline-flex items-center gap-1 rounded-lg bg-white border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-100">
-<i data-lucide="copy" class="h-3 w-3"></i> <span data-i18n="btnCopy">Copy</span>
-</button>
-</div>
-<pre id="videoScriptText" class="whitespace-pre-wrap font-sans text-xs leading-relaxed text-slate-700"></pre>
-</div>
-</div>
-<!-- WhatsApp Scripts Tab Content -->
-<div id="out-whatsapp" class="hidden p-5 space-y-3">
-<div class="rounded-xl border border-emerald-200 bg-emerald-50/40 p-3.5">
-<div class="flex items-center justify-between mb-1.5">
-<span data-i18n="lblWa0" class="text-xs font-bold text-emerald-900">Day 0 · Instant Icebreaker (within 30s)</span>
-<button data-copy-target="waDay0" data-i18n="btnCopy" class="copy-btn rounded-lg bg-white border border-emerald-200 px-2 py-0.5 text-[11px] font-semibold text-emerald-800 hover:bg-emerald-100">Copy</button>
-</div>
-<p id="waDay0" class="text-xs leading-relaxed text-slate-700 whitespace-pre-wrap"></p>
-</div>
-<div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
-<div class="flex items-center justify-between mb-1.5">
-<span data-i18n="lblWaObj" class="text-xs font-bold text-slate-900">Objection · "Too expensive / Let me think"</span>
-<button data-copy-target="waObjection" data-i18n="btnCopy" class="copy-btn rounded-lg bg-white border border-slate-200 px-2 py-0.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-100">Copy</button>
-</div>
-<p id="waObjection" class="text-xs leading-relaxed text-slate-700 whitespace-pre-wrap"></p>
-</div>
-<div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
-<div class="flex items-center justify-between mb-1.5">
-<span data-i18n="lblWa3" class="text-xs font-bold text-slate-900">Day 3 · Blue-Tick Revival (No-Pressure)</span>
-<button data-copy-target="waDay3" data-i18n="btnCopy" class="copy-btn rounded-lg bg-white border border-slate-200 px-2 py-0.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-100">Copy</button>
-</div>
-<p id="waDay3" class="text-xs leading-relaxed text-slate-700 whitespace-pre-wrap"></p>
-</div>
-</div>
-</div>
-</div>
-<!-- Right: Live Mobile Mini-Landing Page Preview (3 cols) -->
-<div class="lg:col-span-3">
-<div class="sticky top-20">
-<div class="mb-2 flex items-center justify-between px-1">
-<span data-i18n="lblPreview" class="text-xs font-bold text-slate-700">Live Mini-Landing Page</span>
-<span class="text-[11px] text-emerald-600 font-semibold">Mobile Ready</span>
-</div>
-<div class="mx-auto max-w-[300px] rounded-[2rem] border-[6px] border-slate-900 bg-white p-3 shadow-xl">
-<div class="mx-auto mb-3 h-1.5 w-14 rounded-full bg-slate-200"></div>
-<div class="rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 p-4 text-white">
-<span id="previewBadge" class="inline-block rounded-md bg-emerald-500/20 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">Malaysia Limited Offer</span>
-<h4 id="previewTitle" class="mt-2 text-sm font-bold leading-snug">RM 0 Installation + Free 1st Month Home Water Purifier</h4>
-<p id="previewUsp" class="mt-2 text-[11px] leading-relaxed text-slate-300">Yellowish Klang Valley tap water, safe for kids & elderly, free scheduled filter service included</p>
-</div>
-<div class="mt-3 space-y-2 rounded-xl border border-slate-100 bg-slate-50 p-3">
-<p data-i18n="previewFormTitle" class="text-[11px] font-bold text-slate-800">Get your transparent quote on WhatsApp:</p>
-<input id="leadNameDemo" type="text" placeholder="Your Name (e.g. Mr Tan / Aiman)" class="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs focus:outline-none" />
-<input id="leadAreaDemo" type="text" placeholder="Area (e.g. Cheras / PJ / JB)" class="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs focus:outline-none" />
-<button id="previewWaBtn" class="w-full flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-emerald-700 transition">
-<i data-lucide="message-circle" class="h-3.5 w-3.5"></i>
-<span data-i18n="previewBtnWa">WhatsApp for Instant Quote</span>
-</button>
-</div>
-<div class="mt-3 flex items-center justify-between text-[10px] text-slate-400 px-1">
-<span data-i18n="previewTrust">✓ 100% Transparent</span>
-<span>Powered by CloseFlow</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- ================= VIEW 3: CMO REVENUE DASHBOARD ================= -->
-<section id="view-cmo" class="view-section hidden py-6 sm:py-8">
-<div class="mx-auto max-w-7xl px-4 sm:px-6 space-y-6">
-<div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-<div>
-<h1 data-i18n="cmoTitle" class="text-xl font-bold text-slate-900 sm:text-2xl">CMO Revenue & Profit Simulator (Zero Staff)</h1>
-<p data-i18n="cmoSub" class="text-xs text-slate-500 sm:text-sm">Adjust levers below to model reaching RM 10,000+/month net profit with zero human headcount</p>
-</div>
-<div id="targetStatusBadge" class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-100 px-3.5 py-2 text-xs font-bold text-emerald-800">
-<i data-lucide="target" class="h-4 w-4"></i>
-<span>RM 10,000+ Net Profit Target Met</span>
-</div>
-</div>
-<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-<p data-i18n="kpiMrrLbl" class="text-xs font-medium text-slate-500">Monthly Revenue (MRR)</p>
-<p id="kpiMrr" class="mt-2 text-2xl font-extrabold text-slate-900">RM 15,345</p>
-<p id="kpiUsersSub" class="mt-1 text-xs text-slate-500">155 active paid users</p>
-</div>
-<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-<p data-i18n="kpiCostLbl" class="text-xs font-medium text-slate-500">Total Ads & Ops Cost</p>
-<p id="kpiCost" class="mt-2 text-2xl font-extrabold text-rose-600">RM 5,345</p>
-<p data-i18n="kpiCostSub" class="mt-1 text-xs text-slate-500">Meta Ads + AI API + Gateway</p>
-</div>
-<div class="rounded-2xl border-2 border-emerald-500/40 bg-emerald-50/40 p-5 shadow-sm">
-<p data-i18n="kpiNetLbl" class="text-xs font-semibold text-emerald-800">Projected Monthly Net Profit</p>
-<p id="kpiNet" class="mt-2 text-2xl font-extrabold text-emerald-700">RM 10,000</p>
-<p id="kpiMargin" class="mt-1 text-xs font-medium text-emerald-700">65.2% margin · 0 staff</p>
-</div>
-<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-<p data-i18n="kpiCacLbl" class="text-xs font-medium text-slate-500">Est. Cold CAC / Payback</p>
-<p id="kpiCac" class="mt-2 text-2xl font-extrabold text-slate-900">RM 140</p>
-<p id="kpiCacSub" class="mt-1 text-xs text-slate-500">~1.4 months payback</p>
-</div>
-</div>
-<div class="grid gap-6 lg:grid-cols-12">
-<div class="lg:col-span-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-5">
-<h3 data-i18n="sliderTitle" class="text-sm font-bold text-slate-900">Adjust Growth & Cost Levers</h3>
-<div>
-<div class="flex justify-between text-xs font-semibold mb-1.5">
-<span data-i18n="slUsers" class="text-slate-700">Active Paid Subscribers</span>
-<span id="valUsers" class="text-emerald-700">155</span>
-</div>
-<input id="rangeUsers" type="range" min="30" max="400" step="5" value="155" class="w-full accent-emerald-600" />
-</div>
-<div>
-<div class="flex justify-between text-xs font-semibold mb-1.5">
-<span data-i18n="slPrice" class="text-slate-700">Monthly Price (RM)</span>
-<span id="valPrice" class="text-emerald-700">RM 99</span>
-</div>
-<input id="rangePrice" type="range" min="49" max="199" step="10" value="99" class="w-full accent-emerald-600" />
-</div>
-<div>
-<div class="flex justify-between text-xs font-semibold mb-1.5">
-<span data-i18n="slAds" class="text-slate-700">Monthly Meta Ads Spend</span>
-<span id="valAds" class="text-emerald-700">RM 3,500</span>
-</div>
-<input id="rangeAds" type="range" min="500" max="8000" step="250" value="3500" class="w-full accent-emerald-600" />
-</div>
-<div>
-<div class="flex justify-between text-xs font-semibold mb-1.5">
-<span data-i18n="slInfra" class="text-slate-700">AI API + Cloud Infra Buffer</span>
-<span id="valInfra" class="text-emerald-700">RM 950</span>
-</div>
-<input id="rangeInfra" type="range" min="100" max="2500" step="50" value="950" class="w-full accent-emerald-600" />
-</div>
-</div>
-<div class="lg:col-span-7 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-<div class="mb-3 flex items-center justify-between">
-<h3 data-i18n="chartTitle" class="text-sm font-bold text-slate-900">6-Month Revenue vs. Net Profit Ramp (RM)</h3>
-<span data-i18n="chartSub" class="text-[11px] text-slate-400">Includes 30 Early Bird annual signups</span>
-</div>
-<div class="relative h-64">
-<canvas id="revenueChart"></canvas>
-</div>
-</div>
-</div>
-</div>
-</section>
-</main>
-<!-- Checkout Modal -->
-<div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-<div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
-<div class="flex items-center justify-between mb-4">
-<h3 data-i18n="modalTitle" class="text-lg font-bold text-slate-900">Self-Serve Checkout</h3>
-<button id="closeModalBtn" class="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700">
-<i data-lucide="x" class="h-5 w-5"></i>
-</button>
-</div>
-<div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 mb-4">
-<p data-i18n="modalPlanLbl" class="text-xs text-emerald-800 font-medium">Selected Plan</p>
-<p id="selectedPlanName" class="text-sm font-bold text-emerald-950 mt-0.5">Founding Early Bird (RM 299/1st yr)</p>
-</div>
-<div class="space-y-3 text-sm">
-<div>
-<label data-i18n="modalEmailLbl" class="block text-xs font-semibold text-slate-700 mb-1">Email for instant access & SSM receipt</label>
-<input id="modalEmail" type="email" placeholder="name@company.com" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none" />
-</div>
-<div>
-<label data-i18n="modalPayLbl" class="block text-xs font-semibold text-slate-700 mb-1">Payment Method (FPX for Annual/Early Bird; Card for Monthly)</label>
-<div class="grid grid-cols-2 gap-2">
-<div class="rounded-xl border-2 border-emerald-600 bg-emerald-50/50 p-2.5 text-center text-xs font-semibold text-emerald-900">FPX / DuitNow</div>
-<div class="rounded-xl border border-slate-200 p-2.5 text-center text-xs font-semibold text-slate-600">Visa / Mastercard</div>
-</div>
-</div>
-</div>
-<button id="confirmDemoPayBtn" data-i18n="modalPayBtn" class="mt-5 w-full rounded-xl bg-slate-900 py-3 text-sm font-semibold text-white hover:bg-slate-800 transition">
-Continue to AI Studio
-</button>
-</div>
-</div>
-<script>
-function safeIcons() { if (window.lucide && typeof window.lucide.createIcons === 'function') { try { window.lucide.createIcons(); } catch (e) {} } }
-safeIcons();
-let currentUiLang = 'en';
-let currentLang = 'en';
-let revenueChart = null;
-// Production Payment Links (paste your live ToyyibPay / Airwallex / Stripe links here)
-const PAYMENT_CONFIG = {
-earlyBirdUrl: "",
-monthlyUrl: "",
-annualUrl: ""
-};
-const i18n = {
-en: {
-tagline: "Trilingual AI Ads × WhatsApp Closing Engine",
-navHome: "Overview", navWorkspace: "AI Studio", navCmo: "ROI Planner", ctaTryFree: "Try Free Now",
-heroBadge: "Built for Malaysian Sales Pros & SMEs · Zero Meta Per-Message Fees",
-heroTitle1: "Generate ", heroTitleHighlight: "Malaysian Trilingual Ads", heroTitle2: ", WhatsApp Closing Scripts & Mini-Landing Pages in 60s",
-heroDesc: "Stop losing leads with robotic AI copy. CloseFlow MY speaks natural Malaysian English, Bahasa Melayu & Chinese—pairing high-converting hooks with 7-day WhatsApp follow-up scripts and instant mobile lead pages.",
-heroBtnPrimary: "Try AI Studio Free (No Card Needed)", heroBtnSecondary: "View RM 299/yr Early Bird",
-heroSubNote: "Monthly plans via Credit/Debit Card · Annual & Early Bird plans via FPX Online Banking",
-compOldTitle: "Generic AI Tools & Heavy APIs",
-compOld1: "Stiff, textbook English/BM/Chinese that Malaysian prospects scroll right past",
-compOld2: "Only outputs a raw post—no WhatsApp objection-handling or blue-tick revival scripts",
-compOld3: "Heavy WhatsApp API platforms cost RM 150–1,200/mo plus Meta per-message charges",
-compNewTitle: "CloseFlow MY Closing Engine",
-compNew1: "<strong>Native Malaysian Trilingual</strong>: Natural EN / BM / CN tone tailored for KL, Selangor, Penang & JB buyers",
-compNew2: "<strong>Full Funnel in 1 Click</strong>: Meta Ad + 15s Reels/TikTok Script + 7-Day WhatsApp Closing Playbook",
-compNew3: "<strong>Works with Free WhatsApp Business</strong>: Instant mobile lead page with pre-filled WhatsApp routing—RM 0 message fees",
-pricingTitle: "Simple, Transparent Pricing", pricingSub: "Less than RM 1/day—95% cheaper than hiring a freelancer or marketing agency",
-plan1Title: "Pro Monthly", plan1Sub: "For solo sales advisors & freelancers", perMonth: "/ month",
-plan1F1: "200 trilingual AI generations / month", plan1F2: "Full 7-day WhatsApp closing script library", plan1F3: "3 live mobile mini-landing page links", plan1Btn: "Choose Monthly",
-plan2Badge: "First 30 Founding Spots", plan2Title: "Founding Early Bird (Annual)", plan2Sub: "Lock in Year-1 founding rate (RM 25/mo equiv.)", perFirstYear: "/ 1st year",
-plan2F1: "150 AI generations / month (locked for 12 months)", plan2F2: "10 custom mobile mini-landing pages", plan2F3: "Weekly Malaysian high-converting script updates", plan2F4: "One-time FPX / DuitNow payment (no auto-charge)", plan2Btn: "Claim Founding Spot",
-plan3Title: "Business Annual", plan3Sub: "For SMEs & sales team leaders", perYear: "/ year",
-plan3F1: "RM 75/mo equivalent (save 24%)", plan3F2: "Unlimited landing pages + team script export", plan3F3: "Official Malaysian SSM business invoice", plan3Btn: "Choose Annual",
-wsTitle: "CloseFlow AI Sales Asset Studio", wsSub: "Pick your industry and target customer language to generate ready-to-run ads, WhatsApp scripts & a mobile lead page", wsLiveBadge: "Live AI Engine · Instant Preview",
-lblIndustry: "1. Select Your Industry", lblTargetLang: "2. Output Copy Language", lblOffer: "3. Product / Promo Headline", lblUsp: "4. Key Selling Points / Pain Points", lblWa: "5. Your WhatsApp Number (with 60)", btnGenerate: "Generate Full Sales Pack (60s)",
-tabAds: "Ad Copy & Video Script", tabWa: "7-Day WhatsApp Scripts", lblFbAd: "Meta (FB / IG) Ad Copy", lblVideo: "TikTok / Reels / XHS 15s Script", btnCopy: "Copy",
-lblWa0: "Day 0 · Instant Icebreaker (within 30s)", lblWaObj: "Objection · 'Too expensive / Let me think'", lblWa3: "Day 3 · Blue-Tick Revival (No-Pressure)",
-lblPreview: "Live Mini-Landing Page", previewFormTitle: "Get your transparent quote on WhatsApp:", previewBtnWa: "WhatsApp for Instant Quote", previewTrust: "✓ 100% Transparent",
-cmoTitle: "CMO Revenue & Profit Simulator (Zero Staff)", cmoSub: "Adjust levers below to model reaching RM 10,000+/month net profit with zero human headcount",
-kpiMrrLbl: "Monthly Revenue (MRR)", kpiCostLbl: "Total Ads & Ops Cost", kpiCostSub: "Meta Ads + AI API + Gateway", kpiNetLbl: "Projected Monthly Net Profit", kpiCacLbl: "Est. Cold CAC / Payback",
-sliderTitle: "Adjust Growth & Cost Levers", slUsers: "Active Paid Subscribers", slPrice: "Monthly Price (RM)", slAds: "Monthly Meta Ads Spend", slInfra: "AI API + Cloud Infra Buffer",
-chartTitle: "6-Month Revenue vs. Net Profit Ramp (RM)", chartSub: "Includes 30 Early Bird annual signups",
-modalTitle: "Self-Serve Checkout", modalPlanLbl: "Selected Plan", modalEmailLbl: "Email for instant access & SSM receipt", modalPayLbl: "Payment Method (FPX for Annual/Early Bird; Card for Monthly)", modalPayBtn: "Continue to AI Studio"
-},
-cn: {
-tagline: "三语获客 × WhatsApp 成交引擎",
-navHome: "产品官网", navWorkspace: "AI 工作台", navCmo: "营收看板", ctaTryFree: "立即免费试用",
-heroBadge: "专为马来西亚销售员 & SME 打造 · 零 Meta 按条收费",
-heroTitle1: "60 秒生成", heroTitleHighlight: "大马三语获客文案", heroTitle2: "、WhatsApp 成交话术与专属引流页",
-heroDesc: "别再用通用 AI 写没人看的“翻译腔”文案。CloseFlow MY 精通地道大马英文、马来语与中文，一键生成高转化广告、7 天 WhatsApp 追单剧本与手机引流页。",
-heroBtnPrimary: "免费体验 AI 工作台（无需绑卡）", heroBtnSecondary: "查看 RM 299/首年 早鸟价",
-heroSubNote: "月度订阅支持信用卡自动扣款 · 年度/早鸟方案支持 FPX 网银一次性付款",
-compOldTitle: "普通 AI 工具 & 重型 API 系统",
-compOld1: "中文像书面语、马来语太生硬，马来西亚客户一看就划走",
-compOld2: "只给一段干巴巴的贴文，没有 WhatsApp 砍价应对和已读不回激活话术",
-compOld3: "重型 WhatsApp API 平台月费 RM 150–1,200，另加 Meta 按条收费",
-compNewTitle: "CloseFlow MY 本地化成交引擎",
-compNew1: "<strong>地道大马三语</strong>：自然 EN / BM / 中文表达，精准适配雪隆、槟城、新山客户",
-compNew2: "<strong>全链路一键配齐</strong>：FB/IG 广告 + 15 秒短视频口播 + 7 天 WhatsApp 成交话术",
-compNew3: "<strong>配合免费 WhatsApp Business 即用</strong>：自动生成手机引流页直连你的 WhatsApp，零消息费",
-pricingTitle: "简单透明的订阅定价", pricingSub: "折合不到 RM 1/天，比请外包小编或代理便宜 95%",
-plan1Title: "Pro 月度版", plan1Sub: "适合个人销售顾问 / 自由职业者", perMonth: "/ 月",
-plan1F1: "每月 200 次三语 AI 生成额度", plan1F2: "完整 7 天 WhatsApp 成交话术库", plan1F3: "3 个实时在线微落地页链接", plan1Btn: "选择月度版",
-plan2Badge: "冷启动限量 30 席", plan2Title: "创始早鸟年卡 (Early Bird)", plan2Sub: "首年锁价（折合仅 RM 25/月）", perFirstYear: "/ 首年",
-plan2F1: "每月 150 次 AI 生成额度（锁定首年价）", plan2F2: "10 个专属微落地页链接", plan2F3: "每周大马高转化行业模板更新", plan2F4: "FPX / DuitNow 一次性付款（无自动续扣）", plan2Btn: "抢占创始名额",
-plan3Title: "年度商业版", plan3Sub: "适合中小微企业 / 销售团队长", perYear: "/ 年",
-plan3F1: "相当于 RM 75/月（省 24%）", plan3F2: "无限微落地页 + 团队话术导出", plan3F3: "可开具马来西亚 SSM 正式发票", plan3Btn: "选择年度版",
-wsTitle: "CloseFlow AI 获客资产工作台", wsSub: "选择行业与目标客户语言，一键产出可直接投放的广告、WhatsApp 话术与微落地页", wsLiveBadge: "实时 AI 引擎 · 同步预览",
-lblIndustry: "1. 选择你的行业", lblTargetLang: "2. 生成文案语言", lblOffer: "3. 产品 / 优惠标题", lblUsp: "4. 核心卖点 / 解决什么痛点", lblWa: "5. 你的 WhatsApp 接单号码", btnGenerate: "60 秒生成全套获客资产",
-tabAds: "广告与短视频脚本", tabWa: "WhatsApp 7天成交话术", lblFbAd: "Meta (FB / IG) 高转化广告文案", lblVideo: "TikTok / Reels / 小红书 15秒脚本", btnCopy: "复制",
-lblWa0: "Day 0 · 客户刚点击进来（30秒破冰）", lblWaObj: "异议处理 · 客户嫌贵 / 说考虑一下", lblWa3: "Day 3 · 已读不回激活话术",
-lblPreview: "专属微落地页实时预览", previewFormTitle: "留下资料，立即获取透明报价：", previewBtnWa: "WhatsApp 立即领取方案", previewTrust: "✓ 100% 透明无隐藏费",
-cmoTitle: "CMO 营收模拟与利润看板（零员工）", cmoSub: "拖动参数测算如何以零人类员工达成 RM 10,000+/月净利润",
-kpiMrrLbl: "月度总营收 (MRR)", kpiCostLbl: "总运营与广告成本", kpiCostSub: "Meta 广告 + AI API + 支付费率", kpiNetLbl: "预计月度净利润", kpiCacLbl: "冷流量预估 CAC / 回本",
-sliderTitle: "调整营销与成本参数", slUsers: "活跃付费订阅用户数", slPrice: "月费客单价 (RM)", slAds: "每月 Meta 广告预算", slInfra: "AI API + 服务器预留开销",
-chartTitle: "第 1–6 个月营收与净利润爬坡预测 (RM)", chartSub: "含前期 30 名创始早鸟年卡现金流",
-modalTitle: "自助开通体验", modalPlanLbl: "已选方案", modalEmailLbl: "接收账号与 SSM 发票的邮箱", modalPayLbl: "支付方式（FPX 仅限年卡/早鸟；月卡仅支持信用卡）", modalPayBtn: "进入 AI 工作台"
-},
-bm: {
-tagline: "Enjin Iklan 3 Bahasa × Skrip Closing WhatsApp",
-navHome: "Utama", navWorkspace: "Studio AI", navCmo: "Pelan ROI", ctaTryFree: "Cuba Percuma",
-heroBadge: "Khas untuk Ejen Jualan & PKS Malaysia · Tiada Caj Per-Mesej Meta",
-heroTitle1: "Jana ", heroTitleHighlight: "Iklan 3 Bahasa Malaysia", heroTitle2: ", Skrip WhatsApp & Laman Mini dalam 60 Saat",
-heroDesc: "Berhenti hilang prospek dengan ayat AI yang kaku. CloseFlow MY menjana ayat jualan BM, English & Cina yang natural, lengkap dengan skrip follow-up WhatsApp 7 hari dan laman mini mudah alih.",
-heroBtnPrimary: "Cuba Studio AI Percuma", heroBtnSecondary: "Lihat Pakej Early Bird RM 299/thn",
-heroSubNote: "Pelan bulanan melalui Kad Kredit/Debit · Pelan Tahunan/Early Bird melalui FPX",
-compOldTitle: "AI Biasa & Sistem API Berat",
-compOld1: "Ayat BM/EN/Cina terlalu skema dan nampak macam robot",
-compOld2: "Tiada skrip balas bantahan harga atau ayat follow-up 'blue tick'",
-compOld3: "Platform WhatsApp API menelan kos RM 150–1,200/bln + caj mesej Meta",
-compNewTitle: "Enjin Closing CloseFlow MY",
-compNew1: "<strong>3 Bahasa Gaya Malaysia</strong>: Nada santai & meyakinkan untuk pelanggan tempatan",
-compNew2: "<strong>Lengkap 1 Klik</strong>: Iklan FB/IG + Skrip TikTok/Reels 15s + Skrip WhatsApp 7 Hari",
-compNew3: "<strong>Guna WhatsApp Business Percuma</strong>: Laman mini terus ke WhatsApp anda tanpa caj mesej",
-pricingTitle: "Harga Telus & Berbaloi", pricingSub: "Kurang RM 1 sehari—jimat 95% berbanding upah agensi atau freelancer",
-plan1Title: "Pro Bulanan", plan1Sub: "Untuk ejen jualan & usahawan solo", perMonth: "/ bulan",
-plan1F1: "200 janaan AI 3 bahasa / bulan", plan1F2: "Skrip closing WhatsApp 7 hari lengkap", plan1F3: "3 pautan laman mini mudah alih", plan1Btn: "Pilih Bulanan",
-plan2Badge: "Terhad 30 Slot Pengasas", plan2Title: "Early Bird Pengasas (Tahunan)", plan2Sub: "Kunci harga tahun pertama (~RM 25/bln)", perFirstYear: "/ tahun 1",
-plan2F1: "150 janaan AI / bulan (harga dikunci 12 bulan)", plan2F2: "10 laman mini mudah alih", plan2F3: "Kemas kini templat industri Malaysia mingguan", plan2F4: "Bayaran sekali FPX / DuitNow (tiada auto-tolak)", plan2Btn: "Tempah Slot Pengasas",
-plan3Title: "Bisnes Tahunan", plan3Sub: "Untuk PKS & ketua pasukan jualan", perYear: "/ tahun",
-plan3F1: "Bersamaan RM 75/bln (jimat 24%)", plan3F2: "Laman mini tanpa had + eksport skrip pasukan", plan3F3: "Invois rasmi perniagaan SSM Malaysia", plan3Btn: "Pilih Tahunan",
-wsTitle: "Studio Aset Jualan AI CloseFlow", wsSub: "Pilih industri dan bahasa sasaran untuk menjana iklan, skrip WhatsApp & laman mini terus guna", wsLiveBadge: "Enjin AI Langsung · Pratonton Segera",
-lblIndustry: "1. Pilih Industri Anda", lblTargetLang: "2. Bahasa Output Iklan", lblOffer: "3. Tajuk Produk / Promosi", lblUsp: "4. Kelebihan Utama / Masalah Pelanggan", lblWa: "5. Nombor WhatsApp Anda (cth: 601...)", btnGenerate: "Jana Pakej Jualan Penuh (60s)",
-tabAds: "Ayat Iklan & Skrip Video", tabWa: "Skrip WhatsApp 7 Hari", lblFbAd: "Ayat Iklan Meta (FB / IG)", lblVideo: "Skrip TikTok / Reels 15 Saat", btnCopy: "Salin",
-lblWa0: "Hari 0 · Ayat Pembuka Segera (30 saat)", lblWaObj: "Bantahan · 'Mahal / Fikir dulu'", lblWa3: "Hari 3 · Follow-up 'Blue Tick' Santai",
-lblPreview: "Pratonton Laman Mini", previewFormTitle: "Dapatkan sebut harga telus di WhatsApp:", previewBtnWa: "WhatsApp untuk Sebut Harga", previewTrust: "✓ 100% Harga Telus",
-cmoTitle: "Simulator Hasil & Untung CMO (0 Staf)", cmoSub: "Laras parameter di bawah untuk sasaran untung bersih RM 10,000+/bulan tanpa pekerja",
-kpiMrrLbl: "Hasil Bulanan (MRR)", kpiCostLbl: "Jumlah Kos Iklan & Operasi", kpiCostSub: "Iklan Meta + AI API + Gerbang Bayaran", kpiNetLbl: "Anggaran Untung Bersih", kpiCacLbl: "Anggaran CAC / Pulang Modal",
-sliderTitle: "Laras Parameter Pertumbuhan", slUsers: "Pelanggan Berbayar Aktif", slPrice: "Harga Bulanan (RM)", slAds: "Bajet Iklan Meta Bulanan", slInfra: "Bajet AI API & Pelayan",
-chartTitle: "Unjuran Hasil vs Untung Bersih 6 Bulan (RM)", chartSub: "Termasuk 30 pelanggan Early Bird tahunan",
-modalTitle: "Pembayaran Layan Diri", modalPlanLbl: "Pelan Dipilih", modalEmailLbl: "E-mel untuk akses segera & resit SSM", modalPayLbl: "Kaedah Bayaran (FPX untuk Tahunan; Kad untuk Bulanan)", modalPayBtn: "Masuk ke Studio AI"
-}
-};
-function applyUiLanguage(lang) {
-currentUiLang = lang;
-const dict = i18n[lang] || i18n.en;
-document.querySelectorAll('[data-i18n]').forEach(el => {
-const key = el.getAttribute('data-i18n');
-if (dict[key]) {
-if (dict[key].includes('<strong>')) el.innerHTML = dict[key];
-else el.textContent = dict[key];
-}
-});
-document.querySelectorAll('.ui-lang-btn').forEach(btn => {
-const active = btn.dataset.uilang === lang;
-btn.classList.toggle('ui-lang-active', active);
-btn.classList.toggle('text-slate-600', !active);
-});
-}
-document.querySelectorAll('.ui-lang-btn').forEach(btn => {
-btn.addEventListener('click', () => {
-applyUiLanguage(btn.dataset.uilang);
-showToast(btn.dataset.uilang === 'cn' ? '界面已切换为中文' : btn.dataset.uilang === 'bm' ? 'Paparan ditukar ke Bahasa Melayu' : 'Interface switched to English');
-});
-});
-async function tryLiveGeneration(payload) {
-try {
-const res = await fetch('/api/generate', {
-method: 'POST',
-headers: { 'Content-Type': 'application/json' },
-body: JSON.stringify(payload)
-});
-if (!res.ok) return null;
-return await res.json();
-} catch (e) {
-return null;
-}
-}
-function showToast(msg) {
-const toast = document.getElementById('toast');
-document.getElementById('toastText').textContent = msg;
-toast.classList.remove('hidden');
-toast.classList.add('flex');
-setTimeout(() => {
-toast.classList.add('hidden');
-toast.classList.remove('flex');
-}, 2400);
-}
-const navButtons = document.querySelectorAll('.nav-btn');
-const viewSections = document.querySelectorAll('.view-section');
-function switchView(viewName) {
-viewSections.forEach(sec => sec.classList.add('hidden'));
-document.getElementById('view-' + viewName).classList.remove('hidden');
-navButtons.forEach(btn => {
-if (btn.dataset.view === viewName) {
-btn.classList.add('tab-active');
-btn.classList.remove('text-slate-600');
-} else {
-btn.classList.remove('tab-active');
-btn.classList.add('text-slate-600');
-}
-});
-if (viewName === 'cmo') updateDashboard();
-window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-navButtons.forEach(btn => btn.addEventListener('click', () => switchView(btn.dataset.view)));
-document.getElementById('headerCtaBtn').addEventListener('click', () => switchView('workspace'));
-document.getElementById('heroTryBtn').addEventListener('click', () => switchView('workspace'));
-document.getElementById('heroPricingBtn').addEventListener('click', () => {
-document.getElementById('pricingSection').scrollIntoView({ behavior: 'smooth' });
-});
-const modal = document.getElementById('checkoutModal');
-document.querySelectorAll('.select-plan-btn').forEach(btn => {
-btn.addEventListener('click', () => {
-document.getElementById('selectedPlanName').textContent = btn.dataset.plan;
-modal.classList.remove('hidden');
-modal.classList.add('flex');
-});
-});
-document.getElementById('closeModalBtn').addEventListener('click', () => {
-modal.classList.add('hidden');
-modal.classList.remove('flex');
-});
-document.getElementById('confirmDemoPayBtn').addEventListener('click', () => {
-const planText = document.getElementById('selectedPlanName').textContent;
-let targetUrl = '';
-if (planText.includes('299')) targetUrl = PAYMENT_CONFIG.earlyBirdUrl;
-else if (planText.includes('899')) targetUrl = PAYMENT_CONFIG.annualUrl;
-else targetUrl = PAYMENT_CONFIG.monthlyUrl;
-if (targetUrl) {
-window.open(targetUrl, '_blank', 'noopener');
-showToast('Redirecting to secure checkout...');
-return;
-}
-modal.classList.add('hidden');
-modal.classList.remove('flex');
-showToast('AI Studio unlocked!');
-switchView('workspace');
-});
-document.querySelectorAll('.out-tab').forEach(tab => {
-tab.addEventListener('click', () => {
-const target = tab.dataset.outtab;
-document.querySelectorAll('.out-tab').forEach(t => {
-t.classList.remove('border-emerald-600', 'text-emerald-700', 'font-bold');
-t.classList.add('border-transparent', 'text-slate-500', 'font-semibold');
-});
-tab.classList.add('border-emerald-600', 'text-emerald-700', 'font-bold');
-tab.classList.remove('border-transparent', 'text-slate-500', 'font-semibold');
-document.getElementById('out-ads').classList.toggle('hidden', target !== 'ads');
-document.getElementById('out-whatsapp').classList.toggle('hidden', target !== 'whatsapp');
-});
-});
-document.querySelectorAll('.copy-btn').forEach(btn => {
-btn.addEventListener('click', () => {
-const text = document.getElementById(btn.dataset.copyTarget).textContent;
-if (navigator.clipboard && navigator.clipboard.writeText) {
-navigator.clipboard.writeText(text).then(() => showToast('Copied to clipboard!'));
-} else {
-const ta = document.createElement('textarea');
-ta.value = text;
-document.body.appendChild(ta);
-ta.select();
-try { document.execCommand('copy'); } catch (e) {}
-document.body.removeChild(ta);
-showToast('Copied to clipboard!');
-}
-});
-});
-document.querySelectorAll('.lang-btn').forEach(btn => {
-btn.addEventListener('click', () => {
-currentLang = btn.dataset.lang;
-document.querySelectorAll('.lang-btn').forEach(b => {
-b.classList.remove('border-emerald-600', 'bg-emerald-50', 'text-emerald-800');
-b.classList.add('border-slate-200', 'bg-white', 'text-slate-600');
-});
-btn.classList.add('border-emerald-600', 'bg-emerald-50', 'text-emerald-800');
-btn.classList.remove('border-slate-200', 'bg-white', 'text-slate-600');
-generateAssets();
-});
-});
-const industryPresets = {
-appliance: {
-offer: 'RM 0 Installation + Free 1st Month Home Water Purifier',
-usp: 'Yellowish Klang Valley tap water, safe for kids & elderly, free scheduled filter service included',
-badge: 'Home Health · Free Install'
-},
-property: {
-offer: 'Cheras / Semenyih 0% Downpayment New Launch (from RM 1,450/mo)',
-usp: 'Near MRT, free legal & stamp duty, ideal for first-time homebuyers & young families',
-badge: 'Featured Property · Free Loan Check'
-},
-insurance: {
-offer: 'Family Medical Card Review (Under RM 5/day, RM 1M+ Coverage)',
-usp: 'Private hospital admission, zero annual limit, free policy comparison to stop overpaying',
-badge: 'Protection Plan · 1-on-1 Review'
-},
-aesthetic: {
-offer: 'First-Trial Pico Laser / Deep Facial at RM 138 (NP: RM 380)',
-usp: 'KKM-certified doctors, zero hard-selling, KL & PJ branches open weekends',
-badge: 'Certified Clinic · New Client Promo'
-},
-renovation: {
-offer: 'New Key Whole-House Custom Cabinet Package (Free Measurement + 3D)',
-usp: 'Waterproof aluminium / E1 board options, on-time contract guarantee, no hidden add-ons',
-badge: 'Interior Design · Free 3D Quote'
-}
-};
-document.getElementById('industryInput').addEventListener('change', (e) => {
-const preset = industryPresets[e.target.value];
-if (preset) {
-document.getElementById('offerInput').value = preset.offer;
-document.getElementById('uspInput').value = preset.usp;
-generateAssets();
-}
-});
-function generateAssets() {
-const ind = document.getElementById('industryInput').value;
-const offer = document.getElementById('offerInput').value.trim() || 'Limited-Time Exclusive Offer';
-const usp = document.getElementById('uspInput').value.trim() || 'Transparent pricing, trusted local service';
-const badge = (industryPresets[ind] && industryPresets[ind].badge) || 'Malaysia Limited Offer';
-document.getElementById('previewBadge').textContent = badge;
-document.getElementById('previewTitle').textContent = offer;
-document.getElementById('previewUsp').textContent = usp;
-let fbAd = '', videoScript = '', d0 = '', obj = '', d3 = '';
-if (currentLang === 'cn') {
-fbAd = 【不要再多花冤枉钱了！】\n\n最近很多顾客都在问：${offer} 到底值不值得拿？\n\n如果你也面对这些问题：\n👉 ${usp}\n\n现在只要通过下方链接留下地区，我们直接发你完整对比表和实拍案例，完全免费咨询，不合适绝不硬推！\n\n👇 点击下方 WhatsApp 按钮，回复“了解”马上看详情：;
-videoScript = 【0-3秒黄金开头】：如果你住在雪隆区，正打算找这方面服务，先别急着下单！\n【3-10秒痛点】：很多人踩坑就是因为忽略了「${usp}」。\n【10-15秒行动指令】：现在我们刚好有「${offer}」，点击主页链接 WhatsApp 我，直接发你透明报价单。;
-d0 = Hi 您好！我是负责跟进您刚才看到的「${offer}」顾问。请问您目前是在哪个地区（例如 Cheras / PJ / Semenyih）呢？我先发一份最适合您预算的懒人包给您看，不用有压力 😊;
-obj = 完全明白！很多顾客一开始也觉得要先对比清楚。其实我们这套方案最大差别在于「${usp}」，把长期隐藏开销省下来。这样吧，我先发 2 个同区顾客的真实案例给您参考，您看完再决定，OK 吗？;
-d3 = Hi 早安！怕您这几天忙忘记了，刚好这个月「${offer}」的名额只剩最后几位。如果您还需要我帮您保留优先评估名额，随时回我一个“1”就可以啦 👍;
-} else if (currentLang === 'en') {
-fbAd = [KL &amp; Selangor Residents] Stop overpaying for mediocre results!\n\nLooking for: ${offer}?\n\nWhy locals choose us:\n✅ ${usp}\n✅ 100% transparent quotation, zero hidden charges\n\nTap the WhatsApp button below and send &quot;INFO&quot; to get your personalized breakdown in 2 minutes!;
-videoScript = [0-3s Hook]: Wait—before you sign anything in Malaysia, check this out first!\n[3-10s Value]: Most people miss out because of: ${usp}.\n[10-15s CTA]: Grab our &quot;${offer}&quot; promo this week—click the link in bio to WhatsApp me directly.;
-d0 = Hi there! Thanks for reaching out about &quot;${offer}&quot;. May I know which area you&#39;re based in (e.g. KL, PJ, Subang)? I&#39;ll send over the exact breakdown so you can compare easily 😊;
-obj = Totally understand! It&#39;s smart to compare first. What makes our package different is: ${usp}. Let me share 2 quick local case studies with you—no pressure at all!;
-d3 = Hey! Just checking in—our &quot;${offer}&quot; promo slots are filling up fast this week. Let me know if you&#39;d like me to hold a free slot for you to review 👍;
-} else if (currentLang === 'bm') {
-fbAd = [WARGA KL &amp; SELANGOR] Jangan tersalah pilih lagi!\n\nTengah cari: ${offer}?\n\nKenapa ramai pelanggan puas hati:\n✅ ${usp}\n✅ Harga telus, tiada caj tersembunyi\n\nTekan butang WhatsApp di bawah sekarang untuk semak kelayakan &amp; sebut harga percuma!;
-videoScript = [0-3s Hook]: Kejap! Sebelum anda buat keputusan, tengok dulu tawaran ni.\n[3-10s Isi]: Ramai yang terlepas pandang sebab: ${usp}.\n[10-15s CTA]: Sekarang ada promosi &quot;${offer}&quot;. Tekan link di bio untuk terus WhatsApp saya!;
-d0 = Salam &amp; Hai! Terima kasih kerana berminat dengan &quot;${offer}&quot;. Boleh tahu anda dari kawasan mana sekarang? Saya kongsikan info lengkap supaya mudah anda buat perbandingan 😊;
-obj = Faham sangat! Memang elok bandingkan dulu. Bezanya pakej kami fokus pada: ${usp}. Saya kongsikan contoh pelanggan sekitar kawasan anda dulu ya, tiada paksaan!;
-d3 = Hai, selamat pagi! Sekadar follow up ringkas—kuota promosi &quot;${offer}&quot; untuk minggu ini dah hampir penuh. Kalau masih berminat nak semak, balas &quot;YA&quot; je ya 👍;
-} else {
-fbAd = [EN / BM / 中文 Trilingual Ad Pack]\n\n🔥 ${offer}\n✅ ${usp}\n\n(EN) Tap WhatsApp below for a free 2-min comparison!\n(BM) Tekan WhatsApp di bawah untuk semakan percuma!\n(CN) 想了解透明报价直接 WhatsApp 我，绝不硬销！;
-videoScript = [Hook] Don&#39;t scroll! 3 秒看懂为什么大马人都选：${offer}\n[Body] ${usp}\n[CTA] PM / WhatsApp &quot;INFO&quot; sekarang!;
-d0 = Hi! Thanks for your enquiry on &quot;${offer}&quot; / 感谢您的咨询！Which area are you based in? Boleh saya tahu kawasan anda?;
-obj = No worries at all! 您先慢慢对比，let me send over 2 local case studies and our transparent price sheet first 😊;
-d3 = Hi! Just a quick follow up on &quot;${offer}&quot;. Promo slots this week are nearly full—reply &quot;1&quot; if you&#39;d like me to hold a spot 👍;
-}
-document.getElementById('fbAdText').textContent = fbAd;
-document.getElementById('videoScriptText').textContent = videoScript;
-document.getElementById('waDay0').textContent = d0;
-document.getElementById('waObjection').textContent = obj;
-document.getElementById('waDay3').textContent = d3;
-}
-document.getElementById('generateAssetsBtn').addEventListener('click', async () => {
-const btn = document.getElementById('generateAssetsBtn');
-const originalHtml = btn.innerHTML;
-btn.disabled = true;
-btn.innerHTML = '<span>Generating with Live AI...</span>';
-const payload = {
-industry: document.getElementById('industryInput').value,
-language: currentLang,
-offer: document.getElementById('offerInput').value.trim(),
-usp: document.getElementById('uspInput').value.trim()
-};
-const liveData = await tryLiveGeneration(payload);
-if (liveData && liveData.fbAd) {
-document.getElementById('fbAdText').textContent = liveData.fbAd;
-document.getElementById('videoScriptText').textContent = liveData.videoScript || '';
-document.getElementById('waDay0').textContent = liveData.waDay0 || '';
-document.getElementById('waObjection').textContent = liveData.waObjection || '';
-document.getElementById('waDay3').textContent = liveData.waDay3 || '';
-document.getElementById('previewTitle').textContent = payload.offer || 'Limited-Time Offer';
-document.getElementById('previewUsp').textContent = payload.usp || 'Transparent local service';
-showToast('Generated with Live Gemini AI Engine!');
-} else {
-generateAssets();
-showToast('Generated with built-in local templates!');
-}
-btn.disabled = false;
-btn.innerHTML = originalHtml;
-});
-document.getElementById('previewWaBtn').addEventListener('click', () => {
-const name = document.getElementById('leadNameDemo').value.trim() || 'Prospect';
-const area = document.getElementById('leadAreaDemo').value.trim() || 'Klang Valley';
-const offer = document.getElementById('offerInput').value.trim();
-const waNum = document.getElementById('waInput').value.replace(/\D/g, '') || '601116685466';
-const msg = encodeURIComponent(Hi! I&#39;m ${name} from ${area}, interested in: ${offer});
-showToast(Opening wa.me/${waNum});
-window.open(https://wa.me/${waNum}?text=${msg}, '_blank', 'noopener');
-});
-function updateDashboard() {
-const users = parseInt(document.getElementById('rangeUsers').value, 10);
-const price = parseInt(document.getElementById('rangePrice').value, 10);
-const ads = parseInt(document.getElementById('rangeAds').value, 10);
-const infra = parseInt(document.getElementById('rangeInfra').value, 10);
-document.getElementById('valUsers').textContent = users;
-document.getElementById('valPrice').textContent = 'RM ' + price;
-document.getElementById('valAds').textContent = 'RM ' + ads.toLocaleString();
-document.getElementById('valInfra').textContent = 'RM ' + infra.toLocaleString();
-const mrr = users * price;
-const gatewayFee = Math.round(mrr * 0.03 + users * 1);
-const toolsCost = 295;
-const totalCost = ads + infra + gatewayFee + toolsCost;
-const netProfit = mrr - totalCost;
-const margin = mrr > 0 ? ((netProfit / mrr) * 100).toFixed(1) : '0.0';
-const estimatedMonthlyNewUsers = Math.max(1, Math.round(users * 0.16));
-const cac = Math.round(ads / estimatedMonthlyNewUsers);
-const paybackMonths = price > 0 ? (cac / price).toFixed(1) : '0.0';
-document.getElementById('kpiMrr').textContent = 'RM ' + mrr.toLocaleString();
-document.getElementById('kpiUsersSub').textContent = users + ' active paid users';
-document.getElementById('kpiCost').textContent = 'RM ' + totalCost.toLocaleString();
-document.getElementById('kpiNet').textContent = 'RM ' + netProfit.toLocaleString();
-document.getElementById('kpiMargin').textContent = ${margin}% margin · 0 staff;
-document.getElementById('kpiCac').textContent = 'RM ' + cac;
-document.getElementById('kpiCacSub').textContent = ~${paybackMonths} mo payback (${estimatedMonthlyNewUsers} new/mo);
-const badge = document.getElementById('targetStatusBadge');
-if (netProfit >= 10000) {
-badge.className = 'inline-flex items-center gap-1.5 rounded-xl bg-emerald-100 px-3.5 py-2 text-xs font-bold text-emerald-800';
-badge.innerHTML = '<i data-lucide="target" class="h-4 w-4"></i><span>RM 10,000+ Net Profit Target Met</span>';
-} else {
-badge.className = 'inline-flex items-center gap-1.5 rounded-xl bg-amber-100 px-3.5 py-2 text-xs font-bold text-amber-800';
-badge.innerHTML = &lt;i data-lucide=&quot;alert-circle&quot; class=&quot;h-4 w-4&quot;&gt;&lt;/i&gt;&lt;span&gt;RM ${(10000 - netProfit).toLocaleString()} below RM 10k target&lt;/span&gt;;
-}
-safeIcons();
-const m1Rev = Math.round(mrr * 0.18 + 4500);
-const m2Rev = Math.round(mrr * 0.55 + 4500);
-const m3Rev = mrr;
-const m4Rev = Math.round(mrr * 1.25);
-const m5Rev = Math.round(mrr * 1.48);
-const m6Rev = Math.round(mrr * 1.72);
-const m1Net = m1Rev - Math.round(totalCost * 0.85);
-const m2Net = m2Rev - Math.round(totalCost * 0.95);
-const m3Net = netProfit;
-const m4Net = m4Rev - Math.round(totalCost * 1.1);
-const m5Net = m5Rev - Math.round(totalCost * 1.18);
-const m6Net = m6Rev - Math.round(totalCost * 1.25);
-if (typeof Chart === 'undefined') return;
-const ctx = document.getElementById('revenueChart').getContext('2d');
-if (revenueChart) {
-revenueChart.data.datasets[0].data = [m1Rev, m2Rev, m3Rev, m4Rev, m5Rev, m6Rev];
-revenueChart.data.datasets[1].data = [m1Net, m2Net, m3Net, m4Net, m5Net, m6Net];
-revenueChart.update();
-} else {
-revenueChart = new Chart(ctx, {
-type: 'line',
-data: {
-labels: ['Month 1', 'Month 2', 'Month 3', 'Month 4', 'Month 5', 'Month 6'],
-datasets: [
-{
-label: 'Revenue (RM)',
-data: [m1Rev, m2Rev, m3Rev, m4Rev, m5Rev, m6Rev],
-borderColor: '#0f172a',
-backgroundColor: 'rgba(15, 23, 42, 0.06)',
-borderWidth: 2.5,
-tension: 0.35,
-fill: true
-},
-{
-label: 'Net Profit (RM)',
-data: [m1Net, m2Net, m3Net, m4Net, m5Net, m6Net],
-borderColor: '#059669',
-backgroundColor: 'rgba(5, 150, 105, 0.12)',
-borderWidth: 3,
-tension: 0.35,
-fill: true
-}
-]
-},
-options: {
-responsive: true,
-maintainAspectRatio: false,
-plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } },
-scales: {
-y: { beginAtZero: true, ticks: { callback: (val) => 'RM ' + val.toLocaleString(), font: { size: 11 } } },
-x: { ticks: { font: { size: 11 } } }
-}
-}
-});
-}
-}
-['rangeUsers', 'rangePrice', 'rangeAds', 'rangeInfra'].forEach(id => {
-document.getElementById(id).addEventListener('input', updateDashboard);
-});
-applyUiLanguage('en');
-generateAssets();
-</script>
-</body>
-</html>
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot; /&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
+  &lt;title&gt;CloseFlow MY 鈥� Malaysian Trilingual AI Sales &amp; WhatsApp Closing Engine&lt;/title&gt;
+  &lt;script src=&quot;https://cdn.tailwindcss.com/3.4.17&quot;&gt;&lt;/script&gt;
+  &lt;script src=&quot;https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js&quot;&gt;&lt;/script&gt;
+  &lt;script src=&quot;https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js&quot;&gt;&lt;/script&gt;
+  &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot; /&gt;
+  &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin /&gt;
+  &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot; /&gt;
+  &lt;style&gt;
+    body {
+      font-family: &#39;Inter&#39;, -apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .tab-active {
+      background-color: #0f172a;
+      color: #ffffff;
+    }
+    .ui-lang-active {
+      background-color: #059669;
+      color: #ffffff;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body class=&quot;min-h-screen flex flex-col antialiased selection:bg-emerald-200 selection:text-emerald-950&quot;&gt;
+
+  &lt;!-- Toast Notification --&gt;
+  &lt;div id=&quot;toast&quot; class=&quot;fixed bottom-5 right-5 z-50 hidden items-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-xl transition-all&quot;&gt;
+    &lt;i data-lucide=&quot;check-circle-2&quot; class=&quot;h-4 w-4 text-emerald-400&quot;&gt;&lt;/i&gt;
+    &lt;span id=&quot;toastText&quot;&gt;Copied to clipboard&lt;/span&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Top Navigation --&gt;
+  &lt;header class=&quot;sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md&quot;&gt;
+    &lt;div class=&quot;mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-3 sm:px-6&quot;&gt;
+      &lt;div class=&quot;flex items-center gap-2.5&quot;&gt;
+        &lt;div class=&quot;flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-sm&quot;&gt;
+          &lt;i data-lucide=&quot;zap&quot; class=&quot;h-5 w-5&quot;&gt;&lt;/i&gt;
+        &lt;/div&gt;
+        &lt;div&gt;
+          &lt;div class=&quot;flex items-center gap-1.5&quot;&gt;
+            &lt;span class=&quot;text-base font-bold tracking-tight text-slate-900&quot;&gt;CloseFlow&lt;/span&gt;
+            &lt;span class=&quot;rounded-md bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-800&quot;&gt;MY&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;p data-i18n=&quot;tagline&quot; class=&quot;hidden text-[11px] text-slate-500 sm:block&quot;&gt;Trilingual AI Ads 脳 WhatsApp Closing Engine&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      <!-- View Switcher -->
+      <nav class="flex items-center gap-1 rounded-xl bg-slate-100 p-1">
+        <button data-view="landing" class="nav-btn tab-active flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition sm:px-3 sm:text-sm">
+          <i data-lucide="layout" class="h-3.5 w-3.5"></i>
+          <span data-i18n="navHome">Overview</span>
+        </button>
+        <button data-view="workspace" class="nav-btn flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 transition sm:px-3 sm:text-sm">
+          <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
+          <span data-i18n="navWorkspace">AI Studio</span>
+        </button>
+        <button data-view="cmo" class="nav-btn flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 transition sm:px-3 sm:text-sm">
+          <i data-lucide="trending-up" class="h-3.5 w-3.5"></i>
+          <span data-i18n="navCmo">ROI Planner</span>
+        </button>
+      </nav>
+
+      <!-- UI Language Switcher + CTA -->
+      <div class="flex items-center gap-2">
+        <div class="flex items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-[11px] font-bold">
+          <button data-uilang="en" class="ui-lang-btn ui-lang-active rounded-md px-2 py-1 transition">EN</button>
+          <button data-uilang="cn" class="ui-lang-btn rounded-md px-2 py-1 text-slate-600 hover:text-slate-900 transition">涓枃</button>
+          <button data-uilang="bm" class="ui-lang-btn rounded-md px-2 py-1 text-slate-600 hover:text-slate-900 transition">BM</button>
+        </div>
+        <button id="headerCtaBtn" class="hidden rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-emerald-700 transition md:inline-flex md:items-center md:gap-1.5">
+          <span data-i18n="ctaTryFree">Try Free Now</span>
+          <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+        </button>
+      </div>
+    </div>
+  &lt;/header&gt;
+
+  &lt;!-- MAIN CONTENT --&gt;
+  &lt;main class=&quot;flex-1&quot;&gt;
+
+    <!-- ================= VIEW 1: LANDING PAGE ================= -->
+    <section id="view-landing" class="view-section">
+      <!-- Hero -->
+      <div class="relative overflow-hidden bg-gradient-to-b from-white via-emerald-50/40 to-slate-50 pt-12 pb-16 sm:pt-16 sm:pb-24">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6">
+          <div class="mx-auto max-w-3xl text-center">
+            <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-xs font-semibold text-emerald-800">
+              <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span data-i18n="heroBadge">Built for Malaysian Sales Pros & SMEs 路 Zero Meta Per-Message Fees</span>
+            </div>
+            <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl sm:leading-tight">
+              <span data-i18n="heroTitle1">Generate </span><span data-i18n="heroTitleHighlight" class="bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">Malaysian Trilingual Ads</span><span data-i18n="heroTitle2">, WhatsApp Closing Scripts & Mini-Landing Pages in 60s</span>
+            </h1>
+            <p data-i18n="heroDesc" class="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg">
+              Stop losing leads with robotic AI copy. CloseFlow MY speaks natural Malaysian English, Bahasa Melayu & Chinese鈥攑airing high-converting hooks with 7-day WhatsApp follow-up scripts and instant mobile lead pages.
+            </p>
+            <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <button id="heroTryBtn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-slate-900/15 hover:bg-slate-800 transition">
+                <i data-lucide="sparkles" class="h-4 w-4 text-emerald-400"></i>
+                <span data-i18n="heroBtnPrimary">Try AI Studio Free (No Card Needed)</span>
+              </button>
+              <button id="heroPricingBtn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition">
+                <span data-i18n="heroBtnSecondary">View RM 299/yr Early Bird</span>
+              </button>
+            </div>
+            <p data-i18n="heroSubNote" class="mt-4 text-xs text-slate-500">Monthly plans via Credit/Debit Card 路 Annual & Early Bird plans via FPX Online Banking</p>
+          </div>
+
+          <!-- Comparison Grid -->
+          <div class="mt-14 grid gap-6 md:grid-cols-2">
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <div class="mb-4 flex items-center gap-2 text-rose-600">
+                <i data-lucide="x-circle" class="h-5 w-5"></i>
+                <h3 data-i18n="compOldTitle" class="font-bold text-slate-900">Generic AI Tools & Heavy APIs</h3>
+              </div>
+              <ul class="space-y-3 text-sm text-slate-600">
+                <li class="flex items-start gap-2.5"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-rose-400 shrink-0"></span><span data-i18n="compOld1">Stiff, textbook English/BM/Chinese that Malaysian prospects scroll right past</span></li>
+                <li class="flex items-start gap-2.5"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-rose-400 shrink-0"></span><span data-i18n="compOld2">Only outputs a raw post鈥攏o WhatsApp objection-handling or blue-tick revival scripts</span></li>
+                <li class="flex items-start gap-2.5"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-rose-400 shrink-0"></span><span data-i18n="compOld3">Heavy WhatsApp API platforms cost RM 150鈥�1,200/mo plus Meta per-message charges</span></li>
+              </ul>
+            </div>
+
+            <div class="rounded-2xl border-2 border-emerald-500/40 bg-white p-6 shadow-md shadow-emerald-900/5">
+              <div class="mb-4 flex items-center gap-2 text-emerald-600">
+                <i data-lucide="check-circle-2" class="h-5 w-5"></i>
+                <h3 data-i18n="compNewTitle" class="font-bold text-slate-900">CloseFlow MY Closing Engine</h3>
+              </div>
+              <ul class="space-y-3 text-sm text-slate-700">
+                <li class="flex items-start gap-2.5"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0"></span><span data-i18n="compNew1"><strong>Native Malaysian Trilingual</strong>: Natural EN / BM / CN tone tailored for KL, Selangor, Penang & JB buyers</span></li>
+                <li class="flex items-start gap-2.5"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0"></span><span data-i18n="compNew2"><strong>Full Funnel in 1 Click</strong>: Meta Ad + 15s Reels/TikTok Script + 7-Day WhatsApp Closing Playbook</span></li>
+                <li class="flex items-start gap-2.5"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0"></span><span data-i18n="compNew3"><strong>Works with Free WhatsApp Business</strong>: Instant mobile lead page with pre-filled WhatsApp routing鈥擱M 0 message fees</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pricing Section -->
+      <div id="pricingSection" class="bg-white py-16 border-t border-slate-200/80">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6">
+          <div class="text-center max-w-2xl mx-auto">
+            <h2 data-i18n="pricingTitle" class="text-2xl font-bold text-slate-900 sm:text-3xl">Simple, Transparent Pricing</h2>
+            <p data-i18n="pricingSub" class="mt-2 text-sm text-slate-600">Less than RM 1/day鈥�95% cheaper than hiring a freelancer or marketing agency</p>
+          </div>
+
+          <div class="mt-10 grid gap-6 lg:grid-cols-3">
+            <!-- Plan 1 -->
+            <div class="rounded-2xl border border-slate-200 bg-slate-50/50 p-6 flex flex-col justify-between">
+              <div>
+                <h3 data-i18n="plan1Title" class="text-base font-bold text-slate-900">Pro Monthly</h3>
+                <p data-i18n="plan1Sub" class="mt-1 text-xs text-slate-500">For solo sales advisors & freelancers</p>
+                <div class="mt-4 flex items-baseline gap-1">
+                  <span class="text-3xl font-extrabold text-slate-900">RM 99</span>
+                  <span data-i18n="perMonth" class="text-xs text-slate-500">/ month</span>
+                </div>
+                <ul class="mt-6 space-y-2.5 text-sm text-slate-600">
+                  <li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-emerald-600"></i><span data-i18n="plan1F1">200 trilingual AI generations / month</span></li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-emerald-600"></i><span data-i18n="plan1F2">Full 7-day WhatsApp closing script library</span></li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-emerald-600"></i><span data-i18n="plan1F3">3 live mobile mini-landing page links</span></li>
+                </ul>
+              </div>
+              <button data-plan="Pro Monthly (RM 99/mo)" data-i18n="plan1Btn" class="select-plan-btn mt-6 w-full rounded-xl border border-slate-300 bg-white py-2.5 text-sm font-semibold text-slate-900 hover:bg-slate-100 transition">
+                Choose Monthly
+              </button>
+            </div>
+
+            <!-- Plan 2 (Highlighted) -->
+            <div class="relative rounded-2xl border-2 border-emerald-600 bg-white p-6 shadow-xl shadow-emerald-900/10 flex flex-col justify-between">
+              <div data-i18n="plan2Badge" class="absolute -top-3 right-6 rounded-full bg-emerald-600 px-3 py-0.5 text-[11px] font-bold text-white">
+                First 30 Founding Spots
+              </div>
+              <div>
+                <h3 data-i18n="plan2Title" class="text-base font-bold text-slate-900">Founding Early Bird (Annual)</h3>
+                <p data-i18n="plan2Sub" class="mt-1 text-xs text-slate-500">Lock in Year-1 founding rate (RM 25/mo equiv.)</p>
+                <div class="mt-4 flex items-baseline gap-2">
+                  <span class="text-3xl font-extrabold text-slate-900">RM 299</span>
+                  <span data-i18n="perFirstYear" class="text-xs text-slate-500">/ 1st year</span>
+                  <span class="text-xs text-slate-400 line-through">RM 899</span>
+                </div>
+                <ul class="mt-6 space-y-2.5 text-sm text-slate-700">
+                  <li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-emerald-600"></i><span data-i18n="plan2F1">150 AI generations / month (locked for 12 months)</span></li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-emerald-600"></i><span data-i18n="plan2F2">10 custom mobile mini-landing pages</span></li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-emerald-600"></i><span data-i18n="plan2F3">Weekly Malaysian high-converting script updates</span></li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-emerald-600"></i><span data-i18n="plan2F4">One-time FPX / DuitNow payment (no auto-charge)</span></li>
+                </ul>
+              </div>
+              <button data-plan="Founding Early Bird (RM 299/1st yr 路 150 gen/mo)" data-i18n="plan2Btn" class="select-plan-btn mt-6 w-full rounded-xl bg-emerald-600 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700 transition">
+                Claim Founding Spot
+              </button>
+            </div>
+
+            <!-- Plan 3 -->
+            <div class="rounded-2xl border border-slate-200 bg-slate-50/50 p-6 flex flex-col justify-between">
+              <div>
+                <h3 data-i18n="plan3Title" class="text-base font-bold text-slate-900">Business Annual</h3>
+                <p data-i18n="plan3Sub" class="mt-1 text-xs text-slate-500">For SMEs & sales team leaders</p>
+                <div class="mt-4 flex items-baseline gap-1">
+                  <span class="text-3xl font-extrabold text-slate-900">RM 899</span>
+                  <span data-i18n="perYear" class="text-xs text-slate-500">/ year</span>
+                </div>
+                <ul class="mt-6 space-y-2.5 text-sm text-slate-600">
+                  <li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-emerald-600"></i><span data-i18n="plan3F1">RM 75/mo equivalent (save 24%)</span></li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-emerald-600"></i><span data-i18n="plan3F2">Unlimited landing pages + team script export</span></li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-emerald-600"></i><span data-i18n="plan3F3">Official Malaysian SSM business invoice</span></li>
+                </ul>
+              </div>
+              <button data-plan="Business Annual (RM 899/yr)" data-i18n="plan3Btn" class="select-plan-btn mt-6 w-full rounded-xl border border-slate-300 bg-white py-2.5 text-sm font-semibold text-slate-900 hover:bg-slate-100 transition">
+                Choose Annual
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 2: AI WORKSPACE ================= -->
+    <section id="view-workspace" class="view-section hidden py-6 sm:py-8">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <div class="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h1 data-i18n="wsTitle" class="text-xl font-bold text-slate-900 sm:text-2xl">CloseFlow AI Sales Asset Studio</h1>
+            <p data-i18n="wsSub" class="text-xs text-slate-500 sm:text-sm">Pick your industry and target customer language to generate ready-to-run ads, WhatsApp scripts & a mobile lead page</p>
+          </div>
+          <div class="inline-flex items-center gap-2 rounded-lg bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-800 border border-emerald-200">
+            <i data-lucide="cpu" class="h-3.5 w-3.5"></i>
+            <span data-i18n="wsLiveBadge">Live AI Engine 路 Instant Preview</span>
+          </div>
+        </div>
+
+        <div class="grid gap-6 lg:grid-cols-12">
+          <!-- Left: Input Controls (4 cols) -->
+          <div class="lg:col-span-4 space-y-4">
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">
+              <div>
+                <label data-i18n="lblIndustry" class="block text-xs font-semibold text-slate-700 mb-1.5">1. Select Your Industry</label>
+                <select id="industryInput" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none">
+                  <option value="appliance">Home Appliances / Water Purifier (e.g. Coway/Cuckoo)</option>
+                  <option value="property">Malaysia Real Estate (Subsale / New Project)</option>
+                  <option value="insurance">Insurance & Takaful (Medical Card / Hibah)</option>
+                  <option value="aesthetic">Aesthetic / Dental / Skincare Clinic</option>
+                  <option value="renovation">Interior Design & Custom Renovation</option>
+                </select>
+              </div>
+
+              <div>
+                <label data-i18n="lblTargetLang" class="block text-xs font-semibold text-slate-700 mb-1.5">2. Output Copy Language</label>
+                <div class="grid grid-cols-2 gap-2" id="langSelector">
+                  <button type="button" data-lang="en" class="lang-btn rounded-xl border border-emerald-600 bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-800">English (MY)</button>
+                  <button type="button" data-lang="cn" class="lang-btn rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">涓枃 (澶ч┈鍙ｈ)</button>
+                  <button type="button" data-lang="bm" class="lang-btn rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">Bahasa Melayu</button>
+                  <button type="button" data-lang="mix" class="lang-btn rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">EN + BM + 涓枃</button>
+                </div>
+              </div>
+
+              <div>
+                <label data-i18n="lblOffer" class="block text-xs font-semibold text-slate-700 mb-1.5">3. Product / Promo Headline</label>
+                <input id="offerInput" type="text" value="RM 0 Installation + Free 1st Month Home Water Purifier" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none" />
+              </div>
+
+              <div>
+                <label data-i18n="lblUsp" class="block text-xs font-semibold text-slate-700 mb-1.5">4. Key Selling Points / Pain Points</label>
+                <textarea id="uspInput" rows="3" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none">Yellowish Klang Valley tap water, safe for kids & elderly, free scheduled filter service included</textarea>
+              </div>
+
+              <div>
+                <label data-i18n="lblWa" class="block text-xs font-semibold text-slate-700 mb-1.5">5. Your WhatsApp Number (with 60)</label>
+                <input id="waInput" type="text" value="601116685466" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none" />
+              </div>
+
+              <button id="generateAssetsBtn" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 py-3 text-sm font-semibold text-white shadow-md hover:bg-slate-800 transition">
+                <i data-lucide="wand-2" class="h-4 w-4 text-emerald-400"></i>
+                <span data-i18n="btnGenerate">Generate Full Sales Pack (60s)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Middle: Generated Copy & WhatsApp Scripts (5 cols) -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+              <!-- Output Sub-tabs -->
+              <div class="flex border-b border-slate-200 bg-slate-50/80 px-3 pt-2.5 gap-2">
+                <button data-outtab="ads" data-i18n="tabAds" class="out-tab border-b-2 border-emerald-600 pb-2.5 px-2 text-xs font-bold text-emerald-700">Ad Copy & Video Script</button>
+                <button data-outtab="whatsapp" data-i18n="tabWa" class="out-tab border-b-2 border-transparent pb-2.5 px-2 text-xs font-semibold text-slate-500 hover:text-slate-800">7-Day WhatsApp Scripts</button>
+              </div>
+
+              <!-- Ads Tab Content -->
+              <div id="out-ads" class="p-5 space-y-4">
+                <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-800">
+                      <i data-lucide="megaphone" class="h-3.5 w-3.5 text-blue-600"></i>
+                      <span data-i18n="lblFbAd">Meta (FB / IG) Ad Copy</span>
+                    </span>
+                    <button data-copy-target="fbAdText" class="copy-btn inline-flex items-center gap-1 rounded-lg bg-white border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-100">
+                      <i data-lucide="copy" class="h-3 w-3"></i> <span data-i18n="btnCopy">Copy</span>
+                    </button>
+                  </div>
+                  <pre id="fbAdText" class="whitespace-pre-wrap font-sans text-xs leading-relaxed text-slate-700"></pre>
+                </div>
+
+                <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-800">
+                      <i data-lucide="video" class="h-3.5 w-3.5 text-rose-600"></i>
+                      <span data-i18n="lblVideo">TikTok / Reels / XHS 15s Script</span>
+                    </span>
+                    <button data-copy-target="videoScriptText" class="copy-btn inline-flex items-center gap-1 rounded-lg bg-white border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-100">
+                      <i data-lucide="copy" class="h-3 w-3"></i> <span data-i18n="btnCopy">Copy</span>
+                    </button>
+                  </div>
+                  <pre id="videoScriptText" class="whitespace-pre-wrap font-sans text-xs leading-relaxed text-slate-700"></pre>
+                </div>
+              </div>
+
+              <!-- WhatsApp Scripts Tab Content -->
+              <div id="out-whatsapp" class="hidden p-5 space-y-3">
+                <div class="rounded-xl border border-emerald-200 bg-emerald-50/40 p-3.5">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span data-i18n="lblWa0" class="text-xs font-bold text-emerald-900">Day 0 路 Instant Icebreaker (within 30s)</span>
+                    <button data-copy-target="waDay0" data-i18n="btnCopy" class="copy-btn rounded-lg bg-white border border-emerald-200 px-2 py-0.5 text-[11px] font-semibold text-emerald-800 hover:bg-emerald-100">Copy</button>
+                  </div>
+                  <p id="waDay0" class="text-xs leading-relaxed text-slate-700 whitespace-pre-wrap"></p>
+                </div>
+
+                <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span data-i18n="lblWaObj" class="text-xs font-bold text-slate-900">Objection 路 "Too expensive / Let me think"</span>
+                    <button data-copy-target="waObjection" data-i18n="btnCopy" class="copy-btn rounded-lg bg-white border border-slate-200 px-2 py-0.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-100">Copy</button>
+                  </div>
+                  <p id="waObjection" class="text-xs leading-relaxed text-slate-700 whitespace-pre-wrap"></p>
+                </div>
+
+                <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span data-i18n="lblWa3" class="text-xs font-bold text-slate-900">Day 3 路 Blue-Tick Revival (No-Pressure)</span>
+                    <button data-copy-target="waDay3" data-i18n="btnCopy" class="copy-btn rounded-lg bg-white border border-slate-200 px-2 py-0.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-100">Copy</button>
+                  </div>
+                  <p id="waDay3" class="text-xs leading-relaxed text-slate-700 whitespace-pre-wrap"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Live Mobile Mini-Landing Page Preview (3 cols) -->
+          <div class="lg:col-span-3">
+            <div class="sticky top-20">
+              <div class="mb-2 flex items-center justify-between px-1">
+                <span data-i18n="lblPreview" class="text-xs font-bold text-slate-700">Live Mini-Landing Page</span>
+                <span class="text-[11px] text-emerald-600 font-semibold">Mobile Ready</span>
+              </div>
+              <div class="mx-auto max-w-[300px] rounded-[2rem] border-[6px] border-slate-900 bg-white p-3 shadow-xl">
+                <div class="mx-auto mb-3 h-1.5 w-14 rounded-full bg-slate-200"></div>
+                <div class="rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 p-4 text-white">
+                  <span id="previewBadge" class="inline-block rounded-md bg-emerald-500/20 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">Malaysia Limited Offer</span>
+                  <h4 id="previewTitle" class="mt-2 text-sm font-bold leading-snug">RM 0 Installation + Free 1st Month Home Water Purifier</h4>
+                  <p id="previewUsp" class="mt-2 text-[11px] leading-relaxed text-slate-300">Yellowish Klang Valley tap water, safe for kids & elderly, free scheduled filter service included</p>
+                </div>
+
+                <div class="mt-3 space-y-2 rounded-xl border border-slate-100 bg-slate-50 p-3">
+                  <p data-i18n="previewFormTitle" class="text-[11px] font-bold text-slate-800">Get your transparent quote on WhatsApp:</p>
+                  <input id="leadNameDemo" type="text" placeholder="Your Name (e.g. Mr Tan / Aiman)" class="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs focus:outline-none" />
+                  <input id="leadAreaDemo" type="text" placeholder="Area (e.g. Cheras / PJ / JB)" class="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs focus:outline-none" />
+                  <button id="previewWaBtn" class="w-full flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-emerald-700 transition">
+                    <i data-lucide="message-circle" class="h-3.5 w-3.5"></i>
+                    <span data-i18n="previewBtnWa">WhatsApp for Instant Quote</span>
+                  </button>
+                </div>
+
+                <div class="mt-3 flex items-center justify-between text-[10px] text-slate-400 px-1">
+                  <span data-i18n="previewTrust">鉁� 100% Transparent</span>
+                  <span>Powered by CloseFlow</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 3: CMO REVENUE DASHBOARD ================= -->
+    <section id="view-cmo" class="view-section hidden py-6 sm:py-8">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 space-y-6">
+        <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h1 data-i18n="cmoTitle" class="text-xl font-bold text-slate-900 sm:text-2xl">CMO Revenue & Profit Simulator (Zero Staff)</h1>
+            <p data-i18n="cmoSub" class="text-xs text-slate-500 sm:text-sm">Adjust levers below to model reaching RM 10,000+/month net profit with zero human headcount</p>
+          </div>
+          <div id="targetStatusBadge" class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-100 px-3.5 py-2 text-xs font-bold text-emerald-800">
+            <i data-lucide="target" class="h-4 w-4"></i>
+            <span>RM 10,000+ Net Profit Target Met</span>
+          </div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <p data-i18n="kpiMrrLbl" class="text-xs font-medium text-slate-500">Monthly Revenue (MRR)</p>
+            <p id="kpiMrr" class="mt-2 text-2xl font-extrabold text-slate-900">RM 15,345</p>
+            <p id="kpiUsersSub" class="mt-1 text-xs text-slate-500">155 active paid users</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <p data-i18n="kpiCostLbl" class="text-xs font-medium text-slate-500">Total Ads & Ops Cost</p>
+            <p id="kpiCost" class="mt-2 text-2xl font-extrabold text-rose-600">RM 5,345</p>
+            <p data-i18n="kpiCostSub" class="mt-1 text-xs text-slate-500">Meta Ads + AI API + Gateway</p>
+          </div>
+          <div class="rounded-2xl border-2 border-emerald-500/40 bg-emerald-50/40 p-5 shadow-sm">
+            <p data-i18n="kpiNetLbl" class="text-xs font-semibold text-emerald-800">Projected Monthly Net Profit</p>
+            <p id="kpiNet" class="mt-2 text-2xl font-extrabold text-emerald-700">RM 10,000</p>
+            <p id="kpiMargin" class="mt-1 text-xs font-medium text-emerald-700">65.2% margin 路 0 staff</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <p data-i18n="kpiCacLbl" class="text-xs font-medium text-slate-500">Est. Cold CAC / Payback</p>
+            <p id="kpiCac" class="mt-2 text-2xl font-extrabold text-slate-900">RM 140</p>
+            <p id="kpiCacSub" class="mt-1 text-xs text-slate-500">~1.4 months payback</p>
+          </div>
+        </div>
+
+        <div class="grid gap-6 lg:grid-cols-12">
+          <div class="lg:col-span-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-5">
+            <h3 data-i18n="sliderTitle" class="text-sm font-bold text-slate-900">Adjust Growth & Cost Levers</h3>
+
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <span data-i18n="slUsers" class="text-slate-700">Active Paid Subscribers</span>
+                <span id="valUsers" class="text-emerald-700">155</span>
+              </div>
+              <input id="rangeUsers" type="range" min="30" max="400" step="5" value="155" class="w-full accent-emerald-600" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <span data-i18n="slPrice" class="text-slate-700">Monthly Price (RM)</span>
+                <span id="valPrice" class="text-emerald-700">RM 99</span>
+              </div>
+              <input id="rangePrice" type="range" min="49" max="199" step="10" value="99" class="w-full accent-emerald-600" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <span data-i18n="slAds" class="text-slate-700">Monthly Meta Ads Spend</span>
+                <span id="valAds" class="text-emerald-700">RM 3,500</span>
+              </div>
+              <input id="rangeAds" type="range" min="500" max="8000" step="250" value="3500" class="w-full accent-emerald-600" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <span data-i18n="slInfra" class="text-slate-700">AI API + Cloud Infra Buffer</span>
+                <span id="valInfra" class="text-emerald-700">RM 950</span>
+              </div>
+              <input id="rangeInfra" type="range" min="100" max="2500" step="50" value="950" class="w-full accent-emerald-600" />
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div class="mb-3 flex items-center justify-between">
+              <h3 data-i18n="chartTitle" class="text-sm font-bold text-slate-900">6-Month Revenue vs. Net Profit Ramp (RM)</h3>
+              <span data-i18n="chartSub" class="text-[11px] text-slate-400">Includes 30 Early Bird annual signups</span>
+            </div>
+            <div class="relative h-64">
+              <canvas id="revenueChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  &lt;/main&gt;
+
+  &lt;!-- Checkout Modal --&gt;
+  &lt;div id=&quot;checkoutModal&quot; class=&quot;fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4&quot;&gt;
+    &lt;div class=&quot;w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl&quot;&gt;
+      &lt;div class=&quot;flex items-center justify-between mb-4&quot;&gt;
+        &lt;h3 data-i18n=&quot;modalTitle&quot; class=&quot;text-lg font-bold text-slate-900&quot;&gt;Self-Serve Checkout&lt;/h3&gt;
+        &lt;button id=&quot;closeModalBtn&quot; class=&quot;rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700&quot;&gt;
+          &lt;i data-lucide=&quot;x&quot; class=&quot;h-5 w-5&quot;&gt;&lt;/i&gt;
+        &lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 mb-4&quot;&gt;
+        &lt;p data-i18n=&quot;modalPlanLbl&quot; class=&quot;text-xs text-emerald-800 font-medium&quot;&gt;Selected Plan&lt;/p&gt;
+        &lt;p id=&quot;selectedPlanName&quot; class=&quot;text-sm font-bold text-emerald-950 mt-0.5&quot;&gt;Founding Early Bird (RM 299/1st yr)&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;space-y-3 text-sm&quot;&gt;
+        &lt;div&gt;
+          &lt;label data-i18n=&quot;modalEmailLbl&quot; class=&quot;block text-xs font-semibold text-slate-700 mb-1&quot;&gt;Email for instant access &amp; SSM receipt&lt;/label&gt;
+          &lt;input id=&quot;modalEmail&quot; type=&quot;email&quot; placeholder=&quot;name@company.com&quot; class=&quot;w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none&quot; /&gt;
+        &lt;/div&gt;
+        &lt;div&gt;
+          &lt;label data-i18n=&quot;modalPayLbl&quot; class=&quot;block text-xs font-semibold text-slate-700 mb-1&quot;&gt;Payment Method (FPX for Annual/Early Bird; Card for Monthly)&lt;/label&gt;
+          &lt;div class=&quot;grid grid-cols-2 gap-2&quot;&gt;
+            &lt;div class=&quot;rounded-xl border-2 border-emerald-600 bg-emerald-50/50 p-2.5 text-center text-xs font-semibold text-emerald-900&quot;&gt;FPX / DuitNow&lt;/div&gt;
+            &lt;div class=&quot;rounded-xl border border-slate-200 p-2.5 text-center text-xs font-semibold text-slate-600&quot;&gt;Visa / Mastercard&lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;button id=&quot;confirmDemoPayBtn&quot; data-i18n=&quot;modalPayBtn&quot; class=&quot;mt-5 w-full rounded-xl bg-slate-900 py-3 text-sm font-semibold text-white hover:bg-slate-800 transition&quot;&gt;
+        Continue to AI Studio
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;script&gt;
+    function safeIcons() { if (window.lucide &amp;&amp; typeof window.lucide.createIcons === &#39;function&#39;) { try { window.lucide.createIcons(); } catch (e) {} } }
+    safeIcons();
+
+    let currentUiLang = &#39;en&#39;;
+    let currentLang = &#39;en&#39;;
+    let revenueChart = null;
+
+    // Production Payment Links (paste your live ToyyibPay / Airwallex / Stripe links here)
+    const PAYMENT_CONFIG = {
+      earlyBirdUrl: &quot;&quot;,
+      monthlyUrl: &quot;&quot;,
+      annualUrl: &quot;&quot;
+    };
+
+    const i18n = {
+      en: {
+        tagline: &quot;Trilingual AI Ads 脳 WhatsApp Closing Engine&quot;,
+        navHome: &quot;Overview&quot;, navWorkspace: &quot;AI Studio&quot;, navCmo: &quot;ROI Planner&quot;, ctaTryFree: &quot;Try Free Now&quot;,
+        heroBadge: &quot;Built for Malaysian Sales Pros &amp; SMEs 路 Zero Meta Per-Message Fees&quot;,
+        heroTitle1: &quot;Generate &quot;, heroTitleHighlight: &quot;Malaysian Trilingual Ads&quot;, heroTitle2: &quot;, WhatsApp Closing Scripts &amp; Mini-Landing Pages in 60s&quot;,
+        heroDesc: &quot;Stop losing leads with robotic AI copy. CloseFlow MY speaks natural Malaysian English, Bahasa Melayu &amp; Chinese鈥攑airing high-converting hooks with 7-day WhatsApp follow-up scripts and instant mobile lead pages.&quot;,
+        heroBtnPrimary: &quot;Try AI Studio Free (No Card Needed)&quot;, heroBtnSecondary: &quot;View RM 299/yr Early Bird&quot;,
+        heroSubNote: &quot;Monthly plans via Credit/Debit Card 路 Annual &amp; Early Bird plans via FPX Online Banking&quot;,
+        compOldTitle: &quot;Generic AI Tools &amp; Heavy APIs&quot;,
+        compOld1: &quot;Stiff, textbook English/BM/Chinese that Malaysian prospects scroll right past&quot;,
+        compOld2: &quot;Only outputs a raw post鈥攏o WhatsApp objection-handling or blue-tick revival scripts&quot;,
+        compOld3: &quot;Heavy WhatsApp API platforms cost RM 150鈥�1,200/mo plus Meta per-message charges&quot;,
+        compNewTitle: &quot;CloseFlow MY Closing Engine&quot;,
+        compNew1: &quot;&lt;strong&gt;Native Malaysian Trilingual&lt;/strong&gt;: Natural EN / BM / CN tone tailored for KL, Selangor, Penang &amp; JB buyers&quot;,
+        compNew2: &quot;&lt;strong&gt;Full Funnel in 1 Click&lt;/strong&gt;: Meta Ad + 15s Reels/TikTok Script + 7-Day WhatsApp Closing Playbook&quot;,
+        compNew3: &quot;&lt;strong&gt;Works with Free WhatsApp Business&lt;/strong&gt;: Instant mobile lead page with pre-filled WhatsApp routing鈥擱M 0 message fees&quot;,
+        pricingTitle: &quot;Simple, Transparent Pricing&quot;, pricingSub: &quot;Less than RM 1/day鈥�95% cheaper than hiring a freelancer or marketing agency&quot;,
+        plan1Title: &quot;Pro Monthly&quot;, plan1Sub: &quot;For solo sales advisors &amp; freelancers&quot;, perMonth: &quot;/ month&quot;,
+        plan1F1: &quot;200 trilingual AI generations / month&quot;, plan1F2: &quot;Full 7-day WhatsApp closing script library&quot;, plan1F3: &quot;3 live mobile mini-landing page links&quot;, plan1Btn: &quot;Choose Monthly&quot;,
+        plan2Badge: &quot;First 30 Founding Spots&quot;, plan2Title: &quot;Founding Early Bird (Annual)&quot;, plan2Sub: &quot;Lock in Year-1 founding rate (RM 25/mo equiv.)&quot;, perFirstYear: &quot;/ 1st year&quot;,
+        plan2F1: &quot;150 AI generations / month (locked for 12 months)&quot;, plan2F2: &quot;10 custom mobile mini-landing pages&quot;, plan2F3: &quot;Weekly Malaysian high-converting script updates&quot;, plan2F4: &quot;One-time FPX / DuitNow payment (no auto-charge)&quot;, plan2Btn: &quot;Claim Founding Spot&quot;,
+        plan3Title: &quot;Business Annual&quot;, plan3Sub: &quot;For SMEs &amp; sales team leaders&quot;, perYear: &quot;/ year&quot;,
+        plan3F1: &quot;RM 75/mo equivalent (save 24%)&quot;, plan3F2: &quot;Unlimited landing pages + team script export&quot;, plan3F3: &quot;Official Malaysian SSM business invoice&quot;, plan3Btn: &quot;Choose Annual&quot;,
+        wsTitle: &quot;CloseFlow AI Sales Asset Studio&quot;, wsSub: &quot;Pick your industry and target customer language to generate ready-to-run ads, WhatsApp scripts &amp; a mobile lead page&quot;, wsLiveBadge: &quot;Live AI Engine 路 Instant Preview&quot;,
+        lblIndustry: &quot;1. Select Your Industry&quot;, lblTargetLang: &quot;2. Output Copy Language&quot;, lblOffer: &quot;3. Product / Promo Headline&quot;, lblUsp: &quot;4. Key Selling Points / Pain Points&quot;, lblWa: &quot;5. Your WhatsApp Number (with 60)&quot;, btnGenerate: &quot;Generate Full Sales Pack (60s)&quot;,
+        tabAds: &quot;Ad Copy &amp; Video Script&quot;, tabWa: &quot;7-Day WhatsApp Scripts&quot;, lblFbAd: &quot;Meta (FB / IG) Ad Copy&quot;, lblVideo: &quot;TikTok / Reels / XHS 15s Script&quot;, btnCopy: &quot;Copy&quot;,
+        lblWa0: &quot;Day 0 路 Instant Icebreaker (within 30s)&quot;, lblWaObj: &quot;Objection 路 &#39;Too expensive / Let me think&#39;&quot;, lblWa3: &quot;Day 3 路 Blue-Tick Revival (No-Pressure)&quot;,
+        lblPreview: &quot;Live Mini-Landing Page&quot;, previewFormTitle: &quot;Get your transparent quote on WhatsApp:&quot;, previewBtnWa: &quot;WhatsApp for Instant Quote&quot;, previewTrust: &quot;鉁� 100% Transparent&quot;,
+        cmoTitle: &quot;CMO Revenue &amp; Profit Simulator (Zero Staff)&quot;, cmoSub: &quot;Adjust levers below to model reaching RM 10,000+/month net profit with zero human headcount&quot;,
+        kpiMrrLbl: &quot;Monthly Revenue (MRR)&quot;, kpiCostLbl: &quot;Total Ads &amp; Ops Cost&quot;, kpiCostSub: &quot;Meta Ads + AI API + Gateway&quot;, kpiNetLbl: &quot;Projected Monthly Net Profit&quot;, kpiCacLbl: &quot;Est. Cold CAC / Payback&quot;,
+        sliderTitle: &quot;Adjust Growth &amp; Cost Levers&quot;, slUsers: &quot;Active Paid Subscribers&quot;, slPrice: &quot;Monthly Price (RM)&quot;, slAds: &quot;Monthly Meta Ads Spend&quot;, slInfra: &quot;AI API + Cloud Infra Buffer&quot;,
+        chartTitle: &quot;6-Month Revenue vs. Net Profit Ramp (RM)&quot;, chartSub: &quot;Includes 30 Early Bird annual signups&quot;,
+        modalTitle: &quot;Self-Serve Checkout&quot;, modalPlanLbl: &quot;Selected Plan&quot;, modalEmailLbl: &quot;Email for instant access &amp; SSM receipt&quot;, modalPayLbl: &quot;Payment Method (FPX for Annual/Early Bird; Card for Monthly)&quot;, modalPayBtn: &quot;Continue to AI Studio&quot;
+      },
+      cn: {
+        tagline: &quot;涓夎鑾峰 脳 WhatsApp 鎴愪氦寮曟搸&quot;,
+        navHome: &quot;浜у搧瀹樼綉&quot;, navWorkspace: &quot;AI 宸ヤ綔鍙�&quot;, navCmo: &quot;钀ユ敹鐪嬫澘&quot;, ctaTryFree: &quot;绔嬪嵆鍏嶈垂璇曠敤&quot;,
+        heroBadge: &quot;涓撲负椹潵瑗夸簹閿€鍞憳 &amp; SME 鎵撻€� 路 闆� Meta 鎸夋潯鏀惰垂&quot;,
+        heroTitle1: &quot;60 绉掔敓鎴�&quot;, heroTitleHighlight: &quot;澶ч┈涓夎鑾峰鏂囨&quot;, heroTitle2: &quot;銆乄hatsApp 鎴愪氦璇濇湳涓庝笓灞炲紩娴侀〉&quot;,
+        heroDesc: &quot;鍒啀鐢ㄩ€氱敤 AI 鍐欐病浜虹湅鐨勨€滅炕璇戣厰鈥濇枃妗堛€侰loseFlow MY 绮鹃€氬湴閬撳ぇ椹嫳鏂囥€侀┈鏉ヨ涓庝腑鏂囷紝涓€閿敓鎴愰珮杞寲骞垮憡銆�7 澶� WhatsApp 杩藉崟鍓ф湰涓庢墜鏈哄紩娴侀〉銆�&quot;,
+        heroBtnPrimary: &quot;鍏嶈垂浣撻獙 AI 宸ヤ綔鍙帮紙鏃犻渶缁戝崱锛�&quot;, heroBtnSecondary: &quot;鏌ョ湅 RM 299/棣栧勾 鏃╅笩浠�&quot;,
+        heroSubNote: &quot;鏈堝害璁㈤槄鏀寔淇＄敤鍗¤嚜鍔ㄦ墸娆� 路 骞村害/鏃╅笩鏂规鏀寔 FPX 缃戦摱涓€娆℃€т粯娆�&quot;,
+        compOldTitle: &quot;鏅€� AI 宸ュ叿 &amp; 閲嶅瀷 API 绯荤粺&quot;,
+        compOld1: &quot;涓枃鍍忎功闈㈣銆侀┈鏉ヨ澶敓纭紝椹潵瑗夸簹瀹㈡埛涓€鐪嬪氨鍒掕蛋&quot;,
+        compOld2: &quot;鍙粰涓€娈靛共宸村反鐨勮创鏂囷紝娌℃湁 WhatsApp 鐮嶄环搴斿鍜屽凡璇讳笉鍥炴縺娲昏瘽鏈�&quot;,
+        compOld3: &quot;閲嶅瀷 WhatsApp API 骞冲彴鏈堣垂 RM 150鈥�1,200锛屽彟鍔� Meta 鎸夋潯鏀惰垂&quot;,
+        compNewTitle: &quot;CloseFlow MY 鏈湴鍖栨垚浜ゅ紩鎿�&quot;,
+        compNew1: &quot;&lt;strong&gt;鍦伴亾澶ч┈涓夎&lt;/strong&gt;锛氳嚜鐒� EN / BM / 涓枃琛ㄨ揪锛岀簿鍑嗛€傞厤闆殕銆佹鍩庛€佹柊灞卞鎴�&quot;,
+        compNew2: &quot;&lt;strong&gt;鍏ㄩ摼璺竴閿厤榻�&lt;/strong&gt;锛欶B/IG 骞垮憡 + 15 绉掔煭瑙嗛鍙ｆ挱 + 7 澶� WhatsApp 鎴愪氦璇濇湳&quot;,
+        compNew3: &quot;&lt;strong&gt;閰嶅悎鍏嶈垂 WhatsApp Business 鍗崇敤&lt;/strong&gt;锛氳嚜鍔ㄧ敓鎴愭墜鏈哄紩娴侀〉鐩磋繛浣犵殑 WhatsApp锛岄浂娑堟伅璐�&quot;,
+        pricingTitle: &quot;绠€鍗曢€忔槑鐨勮闃呭畾浠�&quot;, pricingSub: &quot;鎶樺悎涓嶅埌 RM 1/澶╋紝姣旇澶栧寘灏忕紪鎴栦唬鐞嗕究瀹� 95%&quot;,
+        plan1Title: &quot;Pro 鏈堝害鐗�&quot;, plan1Sub: &quot;閫傚悎涓汉閿€鍞【闂� / 鑷敱鑱屼笟鑰�&quot;, perMonth: &quot;/ 鏈�&quot;,
+        plan1F1: &quot;姣忔湀 200 娆′笁璇� AI 鐢熸垚棰濆害&quot;, plan1F2: &quot;瀹屾暣 7 澶� WhatsApp 鎴愪氦璇濇湳搴�&quot;, plan1F3: &quot;3 涓疄鏃跺湪绾垮井钀藉湴椤甸摼鎺�&quot;, plan1Btn: &quot;閫夋嫨鏈堝害鐗�&quot;,
+        plan2Badge: &quot;鍐峰惎鍔ㄩ檺閲� 30 甯�&quot;, plan2Title: &quot;鍒涘鏃╅笩骞村崱 (Early Bird)&quot;, plan2Sub: &quot;棣栧勾閿佷环锛堟姌鍚堜粎 RM 25/鏈堬級&quot;, perFirstYear: &quot;/ 棣栧勾&quot;,
+        plan2F1: &quot;姣忔湀 150 娆� AI 鐢熸垚棰濆害锛堥攣瀹氶骞翠环锛�&quot;, plan2F2: &quot;10 涓笓灞炲井钀藉湴椤甸摼鎺�&quot;, plan2F3: &quot;姣忓懆澶ч┈楂樿浆鍖栬涓氭ā鏉挎洿鏂�&quot;, plan2F4: &quot;FPX / DuitNow 涓€娆℃€т粯娆撅紙鏃犺嚜鍔ㄧ画鎵ｏ級&quot;, plan2Btn: &quot;鎶㈠崰鍒涘鍚嶉&quot;,
+        plan3Title: &quot;骞村害鍟嗕笟鐗�&quot;, plan3Sub: &quot;閫傚悎涓皬寰紒涓� / 閿€鍞洟闃熼暱&quot;, perYear: &quot;/ 骞�&quot;,
+        plan3F1: &quot;鐩稿綋浜� RM 75/鏈堬紙鐪� 24%锛�&quot;, plan3F2: &quot;鏃犻檺寰惤鍦伴〉 + 鍥㈤槦璇濇湳瀵煎嚭&quot;, plan3F3: &quot;鍙紑鍏烽┈鏉ヨタ浜� SSM 姝ｅ紡鍙戠エ&quot;, plan3Btn: &quot;閫夋嫨骞村害鐗�&quot;,
+        wsTitle: &quot;CloseFlow AI 鑾峰璧勪骇宸ヤ綔鍙�&quot;, wsSub: &quot;閫夋嫨琛屼笟涓庣洰鏍囧鎴疯瑷€锛屼竴閿骇鍑哄彲鐩存帴鎶曟斁鐨勫箍鍛娿€乄hatsApp 璇濇湳涓庡井钀藉湴椤�&quot;, wsLiveBadge: &quot;瀹炴椂 AI 寮曟搸 路 鍚屾棰勮&quot;,
+        lblIndustry: &quot;1. 閫夋嫨浣犵殑琛屼笟&quot;, lblTargetLang: &quot;2. 鐢熸垚鏂囨璇█&quot;, lblOffer: &quot;3. 浜у搧 / 浼樻儬鏍囬&quot;, lblUsp: &quot;4. 鏍稿績鍗栫偣 / 瑙ｅ喅浠€涔堢棝鐐�&quot;, lblWa: &quot;5. 浣犵殑 WhatsApp 鎺ュ崟鍙风爜&quot;, btnGenerate: &quot;60 绉掔敓鎴愬叏濂楄幏瀹㈣祫浜�&quot;,
+        tabAds: &quot;骞垮憡涓庣煭瑙嗛鑴氭湰&quot;, tabWa: &quot;WhatsApp 7澶╂垚浜よ瘽鏈�&quot;, lblFbAd: &quot;Meta (FB / IG) 楂樿浆鍖栧箍鍛婃枃妗�&quot;, lblVideo: &quot;TikTok / Reels / 灏忕孩涔� 15绉掕剼鏈�&quot;, btnCopy: &quot;澶嶅埗&quot;,
+        lblWa0: &quot;Day 0 路 瀹㈡埛鍒氱偣鍑昏繘鏉ワ紙30绉掔牬鍐帮級&quot;, lblWaObj: &quot;寮傝澶勭悊 路 瀹㈡埛瀚岃吹 / 璇磋€冭檻涓€涓�&quot;, lblWa3: &quot;Day 3 路 宸茶涓嶅洖婵€娲昏瘽鏈�&quot;,
+        lblPreview: &quot;涓撳睘寰惤鍦伴〉瀹炴椂棰勮&quot;, previewFormTitle: &quot;鐣欎笅璧勬枡锛岀珛鍗宠幏鍙栭€忔槑鎶ヤ环锛�&quot;, previewBtnWa: &quot;WhatsApp 绔嬪嵆棰嗗彇鏂规&quot;, previewTrust: &quot;鉁� 100% 閫忔槑鏃犻殣钘忚垂&quot;,
+        cmoTitle: &quot;CMO 钀ユ敹妯℃嫙涓庡埄娑︾湅鏉匡紙闆跺憳宸ワ級&quot;, cmoSub: &quot;鎷栧姩鍙傛暟娴嬬畻濡備綍浠ラ浂浜虹被鍛樺伐杈炬垚 RM 10,000+/鏈堝噣鍒╂鼎&quot;,
+        kpiMrrLbl: &quot;鏈堝害鎬昏惀鏀� (MRR)&quot;, kpiCostLbl: &quot;鎬昏繍钀ヤ笌骞垮憡鎴愭湰&quot;, kpiCostSub: &quot;Meta 骞垮憡 + AI API + 鏀粯璐圭巼&quot;, kpiNetLbl: &quot;棰勮鏈堝害鍑€鍒╂鼎&quot;, kpiCacLbl: &quot;鍐锋祦閲忛浼� CAC / 鍥炴湰&quot;,
+        sliderTitle: &quot;璋冩暣钀ラ攢涓庢垚鏈弬鏁�&quot;, slUsers: &quot;娲昏穬浠樿垂璁㈤槄鐢ㄦ埛鏁�&quot;, slPrice: &quot;鏈堣垂瀹㈠崟浠� (RM)&quot;, slAds: &quot;姣忔湀 Meta 骞垮憡棰勭畻&quot;, slInfra: &quot;AI API + 鏈嶅姟鍣ㄩ鐣欏紑閿€&quot;,
+        chartTitle: &quot;绗� 1鈥�6 涓湀钀ユ敹涓庡噣鍒╂鼎鐖潯棰勬祴 (RM)&quot;, chartSub: &quot;鍚墠鏈� 30 鍚嶅垱濮嬫棭楦熷勾鍗＄幇閲戞祦&quot;,
+        modalTitle: &quot;鑷姪寮€閫氫綋楠�&quot;, modalPlanLbl: &quot;宸查€夋柟妗�&quot;, modalEmailLbl: &quot;鎺ユ敹璐﹀彿涓� SSM 鍙戠エ鐨勯偖绠�&quot;, modalPayLbl: &quot;鏀粯鏂瑰紡锛團PX 浠呴檺骞村崱/鏃╅笩锛涙湀鍗′粎鏀寔淇＄敤鍗★級&quot;, modalPayBtn: &quot;杩涘叆 AI 宸ヤ綔鍙�&quot;
+      },
+      bm: {
+        tagline: &quot;Enjin Iklan 3 Bahasa 脳 Skrip Closing WhatsApp&quot;,
+        navHome: &quot;Utama&quot;, navWorkspace: &quot;Studio AI&quot;, navCmo: &quot;Pelan ROI&quot;, ctaTryFree: &quot;Cuba Percuma&quot;,
+        heroBadge: &quot;Khas untuk Ejen Jualan &amp; PKS Malaysia 路 Tiada Caj Per-Mesej Meta&quot;,
+        heroTitle1: &quot;Jana &quot;, heroTitleHighlight: &quot;Iklan 3 Bahasa Malaysia&quot;, heroTitle2: &quot;, Skrip WhatsApp &amp; Laman Mini dalam 60 Saat&quot;,
+        heroDesc: &quot;Berhenti hilang prospek dengan ayat AI yang kaku. CloseFlow MY menjana ayat jualan BM, English &amp; Cina yang natural, lengkap dengan skrip follow-up WhatsApp 7 hari dan laman mini mudah alih.&quot;,
+        heroBtnPrimary: &quot;Cuba Studio AI Percuma&quot;, heroBtnSecondary: &quot;Lihat Pakej Early Bird RM 299/thn&quot;,
+        heroSubNote: &quot;Pelan bulanan melalui Kad Kredit/Debit 路 Pelan Tahunan/Early Bird melalui FPX&quot;,
+        compOldTitle: &quot;AI Biasa &amp; Sistem API Berat&quot;,
+        compOld1: &quot;Ayat BM/EN/Cina terlalu skema dan nampak macam robot&quot;,
+        compOld2: &quot;Tiada skrip balas bantahan harga atau ayat follow-up &#39;blue tick&#39;&quot;,
+        compOld3: &quot;Platform WhatsApp API menelan kos RM 150鈥�1,200/bln + caj mesej Meta&quot;,
+        compNewTitle: &quot;Enjin Closing CloseFlow MY&quot;,
+        compNew1: &quot;&lt;strong&gt;3 Bahasa Gaya Malaysia&lt;/strong&gt;: Nada santai &amp; meyakinkan untuk pelanggan tempatan&quot;,
+        compNew2: &quot;&lt;strong&gt;Lengkap 1 Klik&lt;/strong&gt;: Iklan FB/IG + Skrip TikTok/Reels 15s + Skrip WhatsApp 7 Hari&quot;,
+        compNew3: &quot;&lt;strong&gt;Guna WhatsApp Business Percuma&lt;/strong&gt;: Laman mini terus ke WhatsApp anda tanpa caj mesej&quot;,
+        pricingTitle: &quot;Harga Telus &amp; Berbaloi&quot;, pricingSub: &quot;Kurang RM 1 sehari鈥攋imat 95% berbanding upah agensi atau freelancer&quot;,
+        plan1Title: &quot;Pro Bulanan&quot;, plan1Sub: &quot;Untuk ejen jualan &amp; usahawan solo&quot;, perMonth: &quot;/ bulan&quot;,
+        plan1F1: &quot;200 janaan AI 3 bahasa / bulan&quot;, plan1F2: &quot;Skrip closing WhatsApp 7 hari lengkap&quot;, plan1F3: &quot;3 pautan laman mini mudah alih&quot;, plan1Btn: &quot;Pilih Bulanan&quot;,
+        plan2Badge: &quot;Terhad 30 Slot Pengasas&quot;, plan2Title: &quot;Early Bird Pengasas (Tahunan)&quot;, plan2Sub: &quot;Kunci harga tahun pertama (~RM 25/bln)&quot;, perFirstYear: &quot;/ tahun 1&quot;,
+        plan2F1: &quot;150 janaan AI / bulan (harga dikunci 12 bulan)&quot;, plan2F2: &quot;10 laman mini mudah alih&quot;, plan2F3: &quot;Kemas kini templat industri Malaysia mingguan&quot;, plan2F4: &quot;Bayaran sekali FPX / DuitNow (tiada auto-tolak)&quot;, plan2Btn: &quot;Tempah Slot Pengasas&quot;,
+        plan3Title: &quot;Bisnes Tahunan&quot;, plan3Sub: &quot;Untuk PKS &amp; ketua pasukan jualan&quot;, perYear: &quot;/ tahun&quot;,
+        plan3F1: &quot;Bersamaan RM 75/bln (jimat 24%)&quot;, plan3F2: &quot;Laman mini tanpa had + eksport skrip pasukan&quot;, plan3F3: &quot;Invois rasmi perniagaan SSM Malaysia&quot;, plan3Btn: &quot;Pilih Tahunan&quot;,
+        wsTitle: &quot;Studio Aset Jualan AI CloseFlow&quot;, wsSub: &quot;Pilih industri dan bahasa sasaran untuk menjana iklan, skrip WhatsApp &amp; laman mini terus guna&quot;, wsLiveBadge: &quot;Enjin AI Langsung 路 Pratonton Segera&quot;,
+        lblIndustry: &quot;1. Pilih Industri Anda&quot;, lblTargetLang: &quot;2. Bahasa Output Iklan&quot;, lblOffer: &quot;3. Tajuk Produk / Promosi&quot;, lblUsp: &quot;4. Kelebihan Utama / Masalah Pelanggan&quot;, lblWa: &quot;5. Nombor WhatsApp Anda (cth: 601...)&quot;, btnGenerate: &quot;Jana Pakej Jualan Penuh (60s)&quot;,
+        tabAds: &quot;Ayat Iklan &amp; Skrip Video&quot;, tabWa: &quot;Skrip WhatsApp 7 Hari&quot;, lblFbAd: &quot;Ayat Iklan Meta (FB / IG)&quot;, lblVideo: &quot;Skrip TikTok / Reels 15 Saat&quot;, btnCopy: &quot;Salin&quot;,
+        lblWa0: &quot;Hari 0 路 Ayat Pembuka Segera (30 saat)&quot;, lblWaObj: &quot;Bantahan 路 &#39;Mahal / Fikir dulu&#39;&quot;, lblWa3: &quot;Hari 3 路 Follow-up &#39;Blue Tick&#39; Santai&quot;,
+        lblPreview: &quot;Pratonton Laman Mini&quot;, previewFormTitle: &quot;Dapatkan sebut harga telus di WhatsApp:&quot;, previewBtnWa: &quot;WhatsApp untuk Sebut Harga&quot;, previewTrust: &quot;鉁� 100% Harga Telus&quot;,
+        cmoTitle: &quot;Simulator Hasil &amp; Untung CMO (0 Staf)&quot;, cmoSub: &quot;Laras parameter di bawah untuk sasaran untung bersih RM 10,000+/bulan tanpa pekerja&quot;,
+        kpiMrrLbl: &quot;Hasil Bulanan (MRR)&quot;, kpiCostLbl: &quot;Jumlah Kos Iklan &amp; Operasi&quot;, kpiCostSub: &quot;Iklan Meta + AI API + Gerbang Bayaran&quot;, kpiNetLbl: &quot;Anggaran Untung Bersih&quot;, kpiCacLbl: &quot;Anggaran CAC / Pulang Modal&quot;,
+        sliderTitle: &quot;Laras Parameter Pertumbuhan&quot;, slUsers: &quot;Pelanggan Berbayar Aktif&quot;, slPrice: &quot;Harga Bulanan (RM)&quot;, slAds: &quot;Bajet Iklan Meta Bulanan&quot;, slInfra: &quot;Bajet AI API &amp; Pelayan&quot;,
+        chartTitle: &quot;Unjuran Hasil vs Untung Bersih 6 Bulan (RM)&quot;, chartSub: &quot;Termasuk 30 pelanggan Early Bird tahunan&quot;,
+        modalTitle: &quot;Pembayaran Layan Diri&quot;, modalPlanLbl: &quot;Pelan Dipilih&quot;, modalEmailLbl: &quot;E-mel untuk akses segera &amp; resit SSM&quot;, modalPayLbl: &quot;Kaedah Bayaran (FPX untuk Tahunan; Kad untuk Bulanan)&quot;, modalPayBtn: &quot;Masuk ke Studio AI&quot;
+      }
+    };
+
+    function applyUiLanguage(lang) {
+      currentUiLang = lang;
+      const dict = i18n[lang] || i18n.en;
+      document.querySelectorAll(&#39;[data-i18n]&#39;).forEach(el =&gt; {
+        const key = el.getAttribute(&#39;data-i18n&#39;);
+        if (dict[key]) {
+          if (dict[key].includes(&#39;&lt;strong&gt;&#39;)) el.innerHTML = dict[key];
+          else el.textContent = dict[key];
+        }
+      });
+      document.querySelectorAll(&#39;.ui-lang-btn&#39;).forEach(btn =&gt; {
+        const active = btn.dataset.uilang === lang;
+        btn.classList.toggle(&#39;ui-lang-active&#39;, active);
+        btn.classList.toggle(&#39;text-slate-600&#39;, !active);
+      });
+    }
+
+    document.querySelectorAll(&#39;.ui-lang-btn&#39;).forEach(btn =&gt; {
+      btn.addEventListener(&#39;click&#39;, () =&gt; {
+        applyUiLanguage(btn.dataset.uilang);
+        showToast(btn.dataset.uilang === &#39;cn&#39; ? &#39;鐣岄潰宸插垏鎹负涓枃&#39; : btn.dataset.uilang === &#39;bm&#39; ? &#39;Paparan ditukar ke Bahasa Melayu&#39; : &#39;Interface switched to English&#39;);
+      });
+    });
+
+    async function tryLiveGeneration(payload) {
+      try {
+        const res = await fetch(&#39;/api/generate&#39;, {
+          method: &#39;POST&#39;,
+          headers: { &#39;Content-Type&#39;: &#39;application/json&#39; },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) return null;
+        return await res.json();
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById(&#39;toast&#39;);
+      document.getElementById(&#39;toastText&#39;).textContent = msg;
+      toast.classList.remove(&#39;hidden&#39;);
+      toast.classList.add(&#39;flex&#39;);
+      setTimeout(() =&gt; {
+        toast.classList.add(&#39;hidden&#39;);
+        toast.classList.remove(&#39;flex&#39;);
+      }, 2400);
+    }
+
+    const navButtons = document.querySelectorAll(&#39;.nav-btn&#39;);
+    const viewSections = document.querySelectorAll(&#39;.view-section&#39;);
+
+    function switchView(viewName) {
+      viewSections.forEach(sec =&gt; sec.classList.add(&#39;hidden&#39;));
+      document.getElementById(&#39;view-&#39; + viewName).classList.remove(&#39;hidden&#39;);
+      navButtons.forEach(btn =&gt; {
+        if (btn.dataset.view === viewName) {
+          btn.classList.add(&#39;tab-active&#39;);
+          btn.classList.remove(&#39;text-slate-600&#39;);
+        } else {
+          btn.classList.remove(&#39;tab-active&#39;);
+          btn.classList.add(&#39;text-slate-600&#39;);
+        }
+      });
+      if (viewName === &#39;cmo&#39;) updateDashboard();
+      window.scrollTo({ top: 0, behavior: &#39;smooth&#39; });
+    }
+
+    navButtons.forEach(btn =&gt; btn.addEventListener(&#39;click&#39;, () =&gt; switchView(btn.dataset.view)));
+    document.getElementById(&#39;headerCtaBtn&#39;).addEventListener(&#39;click&#39;, () =&gt; switchView(&#39;workspace&#39;));
+    document.getElementById(&#39;heroTryBtn&#39;).addEventListener(&#39;click&#39;, () =&gt; switchView(&#39;workspace&#39;));
+    document.getElementById(&#39;heroPricingBtn&#39;).addEventListener(&#39;click&#39;, () =&gt; {
+      document.getElementById(&#39;pricingSection&#39;).scrollIntoView({ behavior: &#39;smooth&#39; });
+    });
+
+    const modal = document.getElementById(&#39;checkoutModal&#39;);
+    document.querySelectorAll(&#39;.select-plan-btn&#39;).forEach(btn =&gt; {
+      btn.addEventListener(&#39;click&#39;, () =&gt; {
+        document.getElementById(&#39;selectedPlanName&#39;).textContent = btn.dataset.plan;
+        modal.classList.remove(&#39;hidden&#39;);
+        modal.classList.add(&#39;flex&#39;);
+      });
+    });
+
+    document.getElementById(&#39;closeModalBtn&#39;).addEventListener(&#39;click&#39;, () =&gt; {
+      modal.classList.add(&#39;hidden&#39;);
+      modal.classList.remove(&#39;flex&#39;);
+    });
+
+    document.getElementById(&#39;confirmDemoPayBtn&#39;).addEventListener(&#39;click&#39;, () =&gt; {
+      const planText = document.getElementById(&#39;selectedPlanName&#39;).textContent;
+      let targetUrl = &#39;&#39;;
+      if (planText.includes(&#39;299&#39;)) targetUrl = PAYMENT_CONFIG.earlyBirdUrl;
+      else if (planText.includes(&#39;899&#39;)) targetUrl = PAYMENT_CONFIG.annualUrl;
+      else targetUrl = PAYMENT_CONFIG.monthlyUrl;
+
+      if (targetUrl) {
+        window.open(targetUrl, &#39;_blank&#39;, &#39;noopener&#39;);
+        showToast(&#39;Redirecting to secure checkout...&#39;);
+        return;
+      }
+      modal.classList.add(&#39;hidden&#39;);
+      modal.classList.remove(&#39;flex&#39;);
+      showToast(&#39;AI Studio unlocked!&#39;);
+      switchView(&#39;workspace&#39;);
+    });
+
+    document.querySelectorAll(&#39;.out-tab&#39;).forEach(tab =&gt; {
+      tab.addEventListener(&#39;click&#39;, () =&gt; {
+        const target = tab.dataset.outtab;
+        document.querySelectorAll(&#39;.out-tab&#39;).forEach(t =&gt; {
+          t.classList.remove(&#39;border-emerald-600&#39;, &#39;text-emerald-700&#39;, &#39;font-bold&#39;);
+          t.classList.add(&#39;border-transparent&#39;, &#39;text-slate-500&#39;, &#39;font-semibold&#39;);
+        });
+        tab.classList.add(&#39;border-emerald-600&#39;, &#39;text-emerald-700&#39;, &#39;font-bold&#39;);
+        tab.classList.remove(&#39;border-transparent&#39;, &#39;text-slate-500&#39;, &#39;font-semibold&#39;);
+        document.getElementById(&#39;out-ads&#39;).classList.toggle(&#39;hidden&#39;, target !== &#39;ads&#39;);
+        document.getElementById(&#39;out-whatsapp&#39;).classList.toggle(&#39;hidden&#39;, target !== &#39;whatsapp&#39;);
+      });
+    });
+
+    document.querySelectorAll(&#39;.copy-btn&#39;).forEach(btn =&gt; {
+      btn.addEventListener(&#39;click&#39;, () =&gt; {
+        const text = document.getElementById(btn.dataset.copyTarget).textContent;
+        if (navigator.clipboard &amp;&amp; navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() =&gt; showToast(&#39;Copied to clipboard!&#39;));
+        } else {
+          const ta = document.createElement(&#39;textarea&#39;);
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand(&#39;copy&#39;); } catch (e) {}
+          document.body.removeChild(ta);
+          showToast(&#39;Copied to clipboard!&#39;);
+        }
+      });
+    });
+
+    document.querySelectorAll(&#39;.lang-btn&#39;).forEach(btn =&gt; {
+      btn.addEventListener(&#39;click&#39;, () =&gt; {
+        currentLang = btn.dataset.lang;
+        document.querySelectorAll(&#39;.lang-btn&#39;).forEach(b =&gt; {
+          b.classList.remove(&#39;border-emerald-600&#39;, &#39;bg-emerald-50&#39;, &#39;text-emerald-800&#39;);
+          b.classList.add(&#39;border-slate-200&#39;, &#39;bg-white&#39;, &#39;text-slate-600&#39;);
+        });
+        btn.classList.add(&#39;border-emerald-600&#39;, &#39;bg-emerald-50&#39;, &#39;text-emerald-800&#39;);
+        btn.classList.remove(&#39;border-slate-200&#39;, &#39;bg-white&#39;, &#39;text-slate-600&#39;);
+        generateAssets();
+      });
+    });
+
+    const industryPresets = {
+      appliance: {
+        offer: &#39;RM 0 Installation + Free 1st Month Home Water Purifier&#39;,
+        usp: &#39;Yellowish Klang Valley tap water, safe for kids &amp; elderly, free scheduled filter service included&#39;,
+        badge: &#39;Home Health 路 Free Install&#39;
+      },
+      property: {
+        offer: &#39;Cheras / Semenyih 0% Downpayment New Launch (from RM 1,450/mo)&#39;,
+        usp: &#39;Near MRT, free legal &amp; stamp duty, ideal for first-time homebuyers &amp; young families&#39;,
+        badge: &#39;Featured Property 路 Free Loan Check&#39;
+      },
+      insurance: {
+        offer: &#39;Family Medical Card Review (Under RM 5/day, RM 1M+ Coverage)&#39;,
+        usp: &#39;Private hospital admission, zero annual limit, free policy comparison to stop overpaying&#39;,
+        badge: &#39;Protection Plan 路 1-on-1 Review&#39;
+      },
+      aesthetic: {
+        offer: &#39;First-Trial Pico Laser / Deep Facial at RM 138 (NP: RM 380)&#39;,
+        usp: &#39;KKM-certified doctors, zero hard-selling, KL &amp; PJ branches open weekends&#39;,
+        badge: &#39;Certified Clinic 路 New Client Promo&#39;
+      },
+      renovation: {
+        offer: &#39;New Key Whole-House Custom Cabinet Package (Free Measurement + 3D)&#39;,
+        usp: &#39;Waterproof aluminium / E1 board options, on-time contract guarantee, no hidden add-ons&#39;,
+        badge: &#39;Interior Design 路 Free 3D Quote&#39;
+      }
+    };
+
+    document.getElementById(&#39;industryInput&#39;).addEventListener(&#39;change&#39;, (e) =&gt; {
+      const preset = industryPresets[e.target.value];
+      if (preset) {
+        document.getElementById(&#39;offerInput&#39;).value = preset.offer;
+        document.getElementById(&#39;uspInput&#39;).value = preset.usp;
+        generateAssets();
+      }
+    });
+
+    function generateAssets() {
+      const ind = document.getElementById(&#39;industryInput&#39;).value;
+      const offer = document.getElementById(&#39;offerInput&#39;).value.trim() || &#39;Limited-Time Exclusive Offer&#39;;
+      const usp = document.getElementById(&#39;uspInput&#39;).value.trim() || &#39;Transparent pricing, trusted local service&#39;;
+      const badge = (industryPresets[ind] &amp;&amp; industryPresets[ind].badge) || &#39;Malaysia Limited Offer&#39;;
+
+      document.getElementById(&#39;previewBadge&#39;).textContent = badge;
+      document.getElementById(&#39;previewTitle&#39;).textContent = offer;
+      document.getElementById(&#39;previewUsp&#39;).textContent = usp;
+
+      let fbAd = &#39;&#39;, videoScript = &#39;&#39;, d0 = &#39;&#39;, obj = &#39;&#39;, d3 = &#39;&#39;;
+
+      if (currentLang === &#39;cn&#39;) {
+        fbAd = `銆愪笉瑕佸啀澶氳姳鍐ゆ瀴閽变簡锛併€慭n\n鏈€杩戝緢澶氶【瀹㈤兘鍦ㄩ棶锛�${offer} 鍒板簳鍊间笉鍊煎緱鎷匡紵\n\n濡傛灉浣犱篃闈㈠杩欎簺闂锛歕n馃憠 ${usp}\n\n鐜板湪鍙閫氳繃涓嬫柟閾炬帴鐣欎笅鍦板尯锛屾垜浠洿鎺ュ彂浣犲畬鏁村姣旇〃鍜屽疄鎷嶆渚嬶紝瀹屽叏鍏嶈垂鍜ㄨ锛屼笉鍚堥€傜粷涓嶇‖鎺紒\n\n馃憞 鐐瑰嚮涓嬫柟 WhatsApp 鎸夐挳锛屽洖澶嶁€滀簡瑙ｂ€濋┈涓婄湅璇︽儏锛歚;
+        videoScript = `銆�0-3绉掗粍閲戝紑澶淬€戯細濡傛灉浣犱綇鍦ㄩ洩闅嗗尯锛屾鎵撶畻鎵捐繖鏂归潰鏈嶅姟锛屽厛鍒€ョ潃涓嬪崟锛乗n銆�3-10绉掔棝鐐广€戯細寰堝浜鸿俯鍧戝氨鏄洜涓哄拷鐣ヤ簡銆�${usp}銆嶃€俓n銆�10-15绉掕鍔ㄦ寚浠ゃ€戯細鐜板湪鎴戜滑鍒氬ソ鏈夈€�${offer}銆嶏紝鐐瑰嚮涓婚〉閾炬帴 WhatsApp 鎴戯紝鐩存帴鍙戜綘閫忔槑鎶ヤ环鍗曘€俙;
+        d0 = `Hi 鎮ㄥソ锛佹垜鏄礋璐ｈ窡杩涙偍鍒氭墠鐪嬪埌鐨勩€�${offer}銆嶉【闂€傝闂偍鐩墠鏄湪鍝釜鍦板尯锛堜緥濡� Cheras / PJ / Semenyih锛夊憿锛熸垜鍏堝彂涓€浠芥渶閫傚悎鎮ㄩ绠楃殑鎳掍汉鍖呯粰鎮ㄧ湅锛屼笉鐢ㄦ湁鍘嬪姏 馃槉`;
+        obj = `瀹屽叏鏄庣櫧锛佸緢澶氶【瀹竴寮€濮嬩篃瑙夊緱瑕佸厛瀵规瘮娓呮銆傚叾瀹炴垜浠繖濂楁柟妗堟渶澶у樊鍒湪浜庛€�${usp}銆嶏紝鎶婇暱鏈熼殣钘忓紑閿€鐪佷笅鏉ャ€傝繖鏍峰惂锛屾垜鍏堝彂 2 涓悓鍖洪【瀹㈢殑鐪熷疄妗堜緥缁欐偍鍙傝€冿紝鎮ㄧ湅瀹屽啀鍐冲畾锛孫K 鍚楋紵`;
+        d3 = `Hi 鏃╁畨锛佹€曟偍杩欏嚑澶╁繖蹇樿浜嗭紝鍒氬ソ杩欎釜鏈堛€�${offer}銆嶇殑鍚嶉鍙墿鏈€鍚庡嚑浣嶃€傚鏋滄偍杩橀渶瑕佹垜甯偍淇濈暀浼樺厛璇勪及鍚嶉锛岄殢鏃跺洖鎴戜竴涓€�1鈥濆氨鍙互鍟� 馃憤`;
+      } else if (currentLang === &#39;en&#39;) {
+        fbAd = `[KL &amp; Selangor Residents] Stop overpaying for mediocre results!\n\nLooking for: ${offer}?\n\nWhy locals choose us:\n鉁� ${usp}\n鉁� 100% transparent quotation, zero hidden charges\n\nTap the WhatsApp button below and send &quot;INFO&quot; to get your personalized breakdown in 2 minutes!`;
+        videoScript = `[0-3s Hook]: Wait鈥攂efore you sign anything in Malaysia, check this out first!\n[3-10s Value]: Most people miss out because of: ${usp}.\n[10-15s CTA]: Grab our &quot;${offer}&quot; promo this week鈥攃lick the link in bio to WhatsApp me directly.`;
+        d0 = `Hi there! Thanks for reaching out about &quot;${offer}&quot;. May I know which area you&#39;re based in (e.g. KL, PJ, Subang)? I&#39;ll send over the exact breakdown so you can compare easily 馃槉`;
+        obj = `Totally understand! It&#39;s smart to compare first. What makes our package different is: ${usp}. Let me share 2 quick local case studies with you鈥攏o pressure at all!`;
+        d3 = `Hey! Just checking in鈥攐ur &quot;${offer}&quot; promo slots are filling up fast this week. Let me know if you&#39;d like me to hold a free slot for you to review 馃憤`;
+      } else if (currentLang === &#39;bm&#39;) {
+        fbAd = `[WARGA KL &amp; SELANGOR] Jangan tersalah pilih lagi!\n\nTengah cari: ${offer}?\n\nKenapa ramai pelanggan puas hati:\n鉁� ${usp}\n鉁� Harga telus, tiada caj tersembunyi\n\nTekan butang WhatsApp di bawah sekarang untuk semak kelayakan &amp; sebut harga percuma!`;
+        videoScript = `[0-3s Hook]: Kejap! Sebelum anda buat keputusan, tengok dulu tawaran ni.\n[3-10s Isi]: Ramai yang terlepas pandang sebab: ${usp}.\n[10-15s CTA]: Sekarang ada promosi &quot;${offer}&quot;. Tekan link di bio untuk terus WhatsApp saya!`;
+        d0 = `Salam &amp; Hai! Terima kasih kerana berminat dengan &quot;${offer}&quot;. Boleh tahu anda dari kawasan mana sekarang? Saya kongsikan info lengkap supaya mudah anda buat perbandingan 馃槉`;
+        obj = `Faham sangat! Memang elok bandingkan dulu. Bezanya pakej kami fokus pada: ${usp}. Saya kongsikan contoh pelanggan sekitar kawasan anda dulu ya, tiada paksaan!`;
+        d3 = `Hai, selamat pagi! Sekadar follow up ringkas鈥攌uota promosi &quot;${offer}&quot; untuk minggu ini dah hampir penuh. Kalau masih berminat nak semak, balas &quot;YA&quot; je ya 馃憤`;
+      } else {
+        fbAd = `[EN / BM / 涓枃 Trilingual Ad Pack]\n\n馃敟 ${offer}\n鉁� ${usp}\n\n(EN) Tap WhatsApp below for a free 2-min comparison!\n(BM) Tekan WhatsApp di bawah untuk semakan percuma!\n(CN) 鎯充簡瑙ｉ€忔槑鎶ヤ环鐩存帴 WhatsApp 鎴戯紝缁濅笉纭攢锛乣;
+        videoScript = `[Hook] Don&#39;t scroll! 3 绉掔湅鎳備负浠€涔堝ぇ椹汉閮介€夛細${offer}\n[Body] ${usp}\n[CTA] PM / WhatsApp &quot;INFO&quot; sekarang!`;
+        d0 = `Hi! Thanks for your enquiry on &quot;${offer}&quot; / 鎰熻阿鎮ㄧ殑鍜ㄨ锛乄hich area are you based in? Boleh saya tahu kawasan anda?`;
+        obj = `No worries at all! 鎮ㄥ厛鎱㈡參瀵规瘮锛宭et me send over 2 local case studies and our transparent price sheet first 馃槉`;
+        d3 = `Hi! Just a quick follow up on &quot;${offer}&quot;. Promo slots this week are nearly full鈥攔eply &quot;1&quot; if you&#39;d like me to hold a spot 馃憤`;
+      }
+
+      document.getElementById(&#39;fbAdText&#39;).textContent = fbAd;
+      document.getElementById(&#39;videoScriptText&#39;).textContent = videoScript;
+      document.getElementById(&#39;waDay0&#39;).textContent = d0;
+      document.getElementById(&#39;waObjection&#39;).textContent = obj;
+      document.getElementById(&#39;waDay3&#39;).textContent = d3;
+    }
+
+    document.getElementById(&#39;generateAssetsBtn&#39;).addEventListener(&#39;click&#39;, async () =&gt; {
+      const btn = document.getElementById(&#39;generateAssetsBtn&#39;);
+      const originalHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = &#39;&lt;span&gt;Generating with Live AI...&lt;/span&gt;&#39;;
+
+      const payload = {
+        industry: document.getElementById(&#39;industryInput&#39;).value,
+        language: currentLang,
+        offer: document.getElementById(&#39;offerInput&#39;).value.trim(),
+        usp: document.getElementById(&#39;uspInput&#39;).value.trim()
+      };
+
+      const liveData = await tryLiveGeneration(payload);
+      if (liveData &amp;&amp; liveData.fbAd) {
+        document.getElementById(&#39;fbAdText&#39;).textContent = liveData.fbAd;
+        document.getElementById(&#39;videoScriptText&#39;).textContent = liveData.videoScript || &#39;&#39;;
+        document.getElementById(&#39;waDay0&#39;).textContent = liveData.waDay0 || &#39;&#39;;
+        document.getElementById(&#39;waObjection&#39;).textContent = liveData.waObjection || &#39;&#39;;
+        document.getElementById(&#39;waDay3&#39;).textContent = liveData.waDay3 || &#39;&#39;;
+        document.getElementById(&#39;previewTitle&#39;).textContent = payload.offer || &#39;Limited-Time Offer&#39;;
+        document.getElementById(&#39;previewUsp&#39;).textContent = payload.usp || &#39;Transparent local service&#39;;
+        showToast(&#39;Generated with Live Gemini AI Engine!&#39;);
+      } else {
+        generateAssets();
+        showToast(&#39;Generated with built-in local templates!&#39;);
+      }
+
+      btn.disabled = false;
+      btn.innerHTML = originalHtml;
+    });
+
+    document.getElementById(&#39;previewWaBtn&#39;).addEventListener(&#39;click&#39;, () =&gt; {
+      const name = document.getElementById(&#39;leadNameDemo&#39;).value.trim() || &#39;Prospect&#39;;
+      const area = document.getElementById(&#39;leadAreaDemo&#39;).value.trim() || &#39;Klang Valley&#39;;
+      const offer = document.getElementById(&#39;offerInput&#39;).value.trim();
+      const waNum = document.getElementById(&#39;waInput&#39;).value.replace(/\D/g, &#39;&#39;) || &#39;601116685466&#39;;
+      const msg = encodeURIComponent(`Hi! I&#39;m ${name} from ${area}, interested in: ${offer}`);
+      showToast(`Opening wa.me/${waNum}`);
+      window.open(`https://wa.me/${waNum}?text=${msg}`, &#39;_blank&#39;, &#39;noopener&#39;);
+    });
+
+    function updateDashboard() {
+      const users = parseInt(document.getElementById(&#39;rangeUsers&#39;).value, 10);
+      const price = parseInt(document.getElementById(&#39;rangePrice&#39;).value, 10);
+      const ads = parseInt(document.getElementById(&#39;rangeAds&#39;).value, 10);
+      const infra = parseInt(document.getElementById(&#39;rangeInfra&#39;).value, 10);
+
+      document.getElementById(&#39;valUsers&#39;).textContent = users;
+      document.getElementById(&#39;valPrice&#39;).textContent = &#39;RM &#39; + price;
+      document.getElementById(&#39;valAds&#39;).textContent = &#39;RM &#39; + ads.toLocaleString();
+      document.getElementById(&#39;valInfra&#39;).textContent = &#39;RM &#39; + infra.toLocaleString();
+
+      const mrr = users * price;
+      const gatewayFee = Math.round(mrr * 0.03 + users * 1);
+      const toolsCost = 295;
+      const totalCost = ads + infra + gatewayFee + toolsCost;
+      const netProfit = mrr - totalCost;
+      const margin = mrr &gt; 0 ? ((netProfit / mrr) * 100).toFixed(1) : &#39;0.0&#39;;
+      const estimatedMonthlyNewUsers = Math.max(1, Math.round(users * 0.16));
+      const cac = Math.round(ads / estimatedMonthlyNewUsers);
+      const paybackMonths = price &gt; 0 ? (cac / price).toFixed(1) : &#39;0.0&#39;;
+
+      document.getElementById(&#39;kpiMrr&#39;).textContent = &#39;RM &#39; + mrr.toLocaleString();
+      document.getElementById(&#39;kpiUsersSub&#39;).textContent = users + &#39; active paid users&#39;;
+      document.getElementById(&#39;kpiCost&#39;).textContent = &#39;RM &#39; + totalCost.toLocaleString();
+      document.getElementById(&#39;kpiNet&#39;).textContent = &#39;RM &#39; + netProfit.toLocaleString();
+      document.getElementById(&#39;kpiMargin&#39;).textContent = `${margin}% margin 路 0 staff`;
+      document.getElementById(&#39;kpiCac&#39;).textContent = &#39;RM &#39; + cac;
+      document.getElementById(&#39;kpiCacSub&#39;).textContent = `~${paybackMonths} mo payback (${estimatedMonthlyNewUsers} new/mo)`;
+
+      const badge = document.getElementById(&#39;targetStatusBadge&#39;);
+      if (netProfit &gt;= 10000) {
+        badge.className = &#39;inline-flex items-center gap-1.5 rounded-xl bg-emerald-100 px-3.5 py-2 text-xs font-bold text-emerald-800&#39;;
+        badge.innerHTML = &#39;&lt;i data-lucide=&quot;target&quot; class=&quot;h-4 w-4&quot;&gt;&lt;/i&gt;&lt;span&gt;RM 10,000+ Net Profit Target Met&lt;/span&gt;&#39;;
+      } else {
+        badge.className = &#39;inline-flex items-center gap-1.5 rounded-xl bg-amber-100 px-3.5 py-2 text-xs font-bold text-amber-800&#39;;
+        badge.innerHTML = `&lt;i data-lucide=&quot;alert-circle&quot; class=&quot;h-4 w-4&quot;&gt;&lt;/i&gt;&lt;span&gt;RM ${(10000 - netProfit).toLocaleString()} below RM 10k target&lt;/span&gt;`;
+      }
+      safeIcons();
+
+      const m1Rev = Math.round(mrr * 0.18 + 4500);
+      const m2Rev = Math.round(mrr * 0.55 + 4500);
+      const m3Rev = mrr;
+      const m4Rev = Math.round(mrr * 1.25);
+      const m5Rev = Math.round(mrr * 1.48);
+      const m6Rev = Math.round(mrr * 1.72);
+
+      const m1Net = m1Rev - Math.round(totalCost * 0.85);
+      const m2Net = m2Rev - Math.round(totalCost * 0.95);
+      const m3Net = netProfit;
+      const m4Net = m4Rev - Math.round(totalCost * 1.1);
+      const m5Net = m5Rev - Math.round(totalCost * 1.18);
+      const m6Net = m6Rev - Math.round(totalCost * 1.25);
+
+      if (typeof Chart === &#39;undefined&#39;) return;
+      const ctx = document.getElementById(&#39;revenueChart&#39;).getContext(&#39;2d&#39;);
+      if (revenueChart) {
+        revenueChart.data.datasets[0].data = [m1Rev, m2Rev, m3Rev, m4Rev, m5Rev, m6Rev];
+        revenueChart.data.datasets[1].data = [m1Net, m2Net, m3Net, m4Net, m5Net, m6Net];
+        revenueChart.update();
+      } else {
+        revenueChart = new Chart(ctx, {
+          type: &#39;line&#39;,
+          data: {
+            labels: [&#39;Month 1&#39;, &#39;Month 2&#39;, &#39;Month 3&#39;, &#39;Month 4&#39;, &#39;Month 5&#39;, &#39;Month 6&#39;],
+            datasets: [
+              {
+                label: &#39;Revenue (RM)&#39;,
+                data: [m1Rev, m2Rev, m3Rev, m4Rev, m5Rev, m6Rev],
+                borderColor: &#39;#0f172a&#39;,
+                backgroundColor: &#39;rgba(15, 23, 42, 0.06)&#39;,
+                borderWidth: 2.5,
+                tension: 0.35,
+                fill: true
+              },
+              {
+                label: &#39;Net Profit (RM)&#39;,
+                data: [m1Net, m2Net, m3Net, m4Net, m5Net, m6Net],
+                borderColor: &#39;#059669&#39;,
+                backgroundColor: &#39;rgba(5, 150, 105, 0.12)&#39;,
+                borderWidth: 3,
+                tension: 0.35,
+                fill: true
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: &#39;bottom&#39;, labels: { boxWidth: 12, font: { size: 11 } } } },
+            scales: {
+              y: { beginAtZero: true, ticks: { callback: (val) =&gt; &#39;RM &#39; + val.toLocaleString(), font: { size: 11 } } },
+              x: { ticks: { font: { size: 11 } } }
+            }
+          }
+        });
+      }
+    }
+
+    [&#39;rangeUsers&#39;, &#39;rangePrice&#39;, &#39;rangeAds&#39;, &#39;rangeInfra&#39;].forEach(id =&gt; {
+      document.getElementById(id).addEventListener(&#39;input&#39;, updateDashboard);
+    });
+
+    applyUiLanguage(&#39;en&#39;);
+    generateAssets();
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
