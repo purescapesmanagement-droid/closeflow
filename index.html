@@ -355,6 +355,23 @@ Choose Annual
 <span>Powered by CloseFlow</span>
 </div>
 </div>
+<div class="mx-auto mt-3 max-w-[300px] space-y-2">
+<button id="copyShareLinkBtn" type="button" class="w-full flex items-center justify-center gap-1.5 rounded-xl bg-slate-900 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-slate-800 transition">
+<i data-lucide="link" class="h-3.5 w-3.5"></i>
+<span>Copy Shareable Page Link</span>
+</button>
+<div class="grid grid-cols-2 gap-2">
+<button id="openShareLinkBtn" type="button" class="flex items-center justify-center gap-1 rounded-xl border border-slate-300 bg-white py-2 text-[11px] font-semibold text-slate-700 hover:bg-slate-50 transition">
+<i data-lucide="external-link" class="h-3 w-3"></i>
+<span>Open Live Page</span>
+</button>
+<button id="downloadMiniPageBtn" type="button" class="flex items-center justify-center gap-1 rounded-xl border border-slate-300 bg-white py-2 text-[11px] font-semibold text-slate-700 hover:bg-slate-50 transition">
+<i data-lucide="download" class="h-3 w-3"></i>
+<span>Download HTML</span>
+</button>
+</div>
+<p class="text-center text-[10px] text-slate-500">Uses your WhatsApp number on the left. Paste link on FB/IG bio or ads.</p>
+</div>
 </div>
 </div>
 </div>
@@ -440,6 +457,29 @@ Choose Annual
 </div>
 </section>
 </main>
+<!-- ================= STANDALONE PUBLIC MINI-LANDING PAGE (#p=...) ================= -->
+<div id="publicMiniPage" class="hidden min-h-screen bg-slate-100 flex items-center justify-center p-4">
+<div class="w-full max-w-[390px] rounded-[2rem] border border-slate-200 bg-white p-5 shadow-2xl">
+<div class="rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 p-5 text-white">
+<span id="pubBadge" class="inline-block rounded-md bg-emerald-500/20 px-2.5 py-1 text-[11px] font-semibold text-emerald-300">Malaysia Limited Offer</span>
+<h1 id="pubTitle" class="mt-3 text-xl font-extrabold leading-snug">Exclusive Offer</h1>
+<p id="pubUsp" class="mt-2.5 text-sm leading-relaxed text-slate-300">Transparent pricing, trusted local service.</p>
+</div>
+<div class="mt-4 space-y-3 rounded-2xl border border-slate-100 bg-slate-50 p-4">
+<p class="text-xs font-bold text-slate-800">Get your instant quote on WhatsApp:</p>
+<input id="pubLeadName" type="text" placeholder="Your Name (e.g. Mr Tan / Aiman)" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm focus:border-emerald-500 focus:outline-none" />
+<input id="pubLeadArea" type="text" placeholder="Area (e.g. Cheras / PJ / JB)" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm focus:border-emerald-500 focus:outline-none" />
+<button id="pubWaBtn" type="button" class="w-full flex items-center justify-center gap-2 rounded-xl bg-emerald-600 py-3 text-sm font-bold text-white shadow-sm hover:bg-emerald-700 transition">
+<i data-lucide="message-circle" class="h-4 w-4"></i>
+<span>WhatsApp for Instant Quote</span>
+</button>
+</div>
+<div class="mt-4 flex items-center justify-between text-[11px] text-slate-400 px-1">
+<span>✓ 100% Transparent</span>
+<a id="pubCloseFlowLink" href="https://closeflow-three.vercel.app/" class="font-medium text-emerald-700 hover:underline">Powered by CloseFlow</a>
+</div>
+</div>
+</div>
 <!-- Checkout Modal -->
 <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
 <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
@@ -961,15 +1001,132 @@ x: { ticks: { font: { size: 11 } } }
 ['rangeUsers', 'rangePrice', 'rangeAds', 'rangeInfra'].forEach(id => {
 document.getElementById(id).addEventListener('input', updateDashboard);
 });
-function checkPrivateRoute() {
-if (window.location.hash === '#cmo') {
-switchView('cmo');
+function encodeMiniPagePayload(data) {
+var jsonStr = JSON.stringify(data);
+var utf8 = unescape(encodeURIComponent(jsonStr));
+return btoa(utf8).replace(/+/g, '-').replace(///g, '_').replace(/=+$/, '');
 }
+function decodeMiniPagePayload(hashStr) {
+var b64 = hashStr.replace(/-/g, '+').replace(/_/g, '/');
+while (b64.length % 4) b64 += '=';
+var utf8 = atob(b64);
+var jsonStr = decodeURIComponent(escape(utf8));
+return JSON.parse(jsonStr);
+}
+function getCurrentMiniPageData() {
+var badge = (document.getElementById('previewBadge').textContent || 'Malaysia Limited Offer').trim();
+var title = (document.getElementById('previewTitle').textContent || 'Exclusive Offer').trim();
+var usp = (document.getElementById('previewUsp').textContent || '').trim();
+var waRaw = (document.getElementById('waInput') ? document.getElementById('waInput').value : '');
+var waNum = waRaw.replace(/\D/g, '') || '601116685466';
+return { b: badge, t: title, u: usp, w: waNum };
+}
+function buildShareableMiniPageUrl() {
+var payload = encodeMiniPagePayload(getCurrentMiniPageData());
+return window.location.origin + window.location.pathname + '#p=' + payload;
+}
+function escapeHtmlAttr(str) {
+return String(str || '')
+.replace(/&/g, '&amp;')
+.replace(/</g, '&lt;')
+.replace(/>/g, '&gt;')
+.replace(/"/g, '&quot;')
+.replace(/'/g, '&#39;');
+}
+document.getElementById('copyShareLinkBtn').addEventListener('click', function () {
+var url = buildShareableMiniPageUrl();
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(url).then(function () {
+showToast('Shareable mini-landing page link copied!');
+}).catch(function () {
+window.prompt('Copy your shareable page link:', url);
+});
+} else {
+window.prompt('Copy your shareable page link:', url);
+}
+});
+document.getElementById('openShareLinkBtn').addEventListener('click', function () {
+var url = buildShareableMiniPageUrl();
+window.open(url, '_blank', 'noopener');
+});
+document.getElementById('downloadMiniPageBtn').addEventListener('click', function () {
+var d = getCurrentMiniPageData();
+var htmlDoc = '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">'
++ '<title>' + escapeHtmlAttr(d.t) + '</title>'
++ '<style>*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}body{margin:0;background:#f1f5f9;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;}'
++ '.card{width:100%;max-width:390px;background:#fff;border-radius:28px;padding:20px;box-shadow:0 20px 50px rgba(15,23,42,.12);border:1px solid #e2e8f0;}'
++ '.hero{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;border-radius:18px;padding:20px;}'
++ '.badge{display:inline-block;background:rgba(16,185,129,.2);color:#6ee7b7;font-size:11px;font-weight:700;padding:4px 10px;border-radius:6px;}'
++ 'h1{margin:12px 0 0;font-size:20px;line-height:1.35;}p.usp{margin:10px 0 0;font-size:13px;line-height:1.55;color:#cbd5e1;}'
++ '.box{margin-top:16px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:16px;}'
++ '.box p{margin:0 0 10px;font-size:12px;font-weight:700;color:#1e293b;}'
++ 'input{width:100%;padding:10px 12px;margin-bottom:8px;border:1px solid #cbd5e1;border-radius:10px;font-size:13px;}'
++ 'button{width:100%;background:#059669;color:#fff;border:none;border-radius:12px;padding:12px;font-size:14px;font-weight:700;cursor:pointer;}'
++ '.foot{margin-top:14px;display:flex;justify-content:space-between;font-size:11px;color:#94a3b8;padding:0 4px;}.foot a{color:#047857;text-decoration:none;font-weight:600;}</style></head>'
++ '<body><div class="card"><div class="hero"><span class="badge">' + escapeHtmlAttr(d.b) + '</span>'
++ '<h1>' + escapeHtmlAttr(d.t) + '</h1><p class="usp">' + escapeHtmlAttr(d.u) + '</p></div>'
++ '<div class="box"><p>Get your instant quote on WhatsApp:</p>'
++ '<input id="n" type="text" placeholder="Your Name (e.g. Mr Tan / Aiman)">'
++ '<input id="a" type="text" placeholder="Area (e.g. Cheras / PJ / JB)">'
++ '<button onclick="go()">WhatsApp for Instant Quote</button></div>'
++ '<div class="foot"><span>✓ 100% Transparent</span><a href="https://closeflow-three.vercel.app/">Powered by CloseFlow</a></div></div>'
++ '<script>function go(){var n=document.getElementById("n").value.trim()||"Prospect";var a=document.getElementById("a").value.trim()||"Klang Valley";'
++ 'var t=encodeURIComponent("Hi! I am "+n+" from "+a+", interested in: ' + escapeHtmlAttr(d.t).replace(/"/g, '') + '");'
++ 'window.open("https://wa.me/' + escapeHtmlAttr(d.w) + '?text="+t,"_blank","noopener");}</' + 'script></body></html>';
+var blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8' });
+var a = document.createElement('a');
+a.href = URL.createObjectURL(blob);
+a.download = 'closeflow-mini-landing-page.html';
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+showToast('Standalone HTML landing page downloaded!');
+});
+function showPublicMiniPage(data) {
+var headerEl = document.querySelector('header');
+var mainEl = document.querySelector('main');
+var footerEl = document.querySelector('footer');
+var pubEl = document.getElementById('publicMiniPage');
+if (headerEl) headerEl.classList.add('hidden');
+if (mainEl) mainEl.classList.add('hidden');
+if (footerEl) footerEl.classList.add('hidden');
+if (pubEl) pubEl.classList.remove('hidden');
+document.getElementById('pubBadge').textContent = data.b || 'Malaysia Limited Offer';
+document.getElementById('pubTitle').textContent = data.t || 'Exclusive Offer';
+document.getElementById('pubUsp').textContent = data.u || '';
+document.title = data.t || 'CloseFlow Mini-Landing Page';
+var waNum = String(data.w || '').replace(/\D/g, '') || '601116685466';
+var pubBtn = document.getElementById('pubWaBtn');
+pubBtn.onclick = function () {
+var name = document.getElementById('pubLeadName').value.trim() || 'Prospect';
+var area = document.getElementById('pubLeadArea').value.trim() || 'Klang Valley';
+var msg = encodeURIComponent('Hi! I am ' + name + ' from ' + area + ', interested in: ' + (data.t || 'your offer'));
+window.open('https://wa.me/' + waNum + '?text=' + msg, '_blank', 'noopener');
+};
+safeIcons();
+}
+function checkPrivateRoute() {
+var h = window.location.hash || '';
+if (h === '#cmo') {
+switchView('cmo');
+} else if (h.indexOf('#p=') === 0) {
+try {
+var decoded = decodeMiniPagePayload(h.slice(3));
+if (decoded && decoded.t) {
+showPublicMiniPage(decoded);
+return true;
+}
+} catch (err) {
+// ignore malformed share hash
+}
+}
+return false;
 }
 window.addEventListener('hashchange', checkPrivateRoute);
+if (!checkPrivateRoute()) {
 applyUiLanguage('en');
 generateAssets();
-checkPrivateRoute();
+}
 </script>
 </body>
 </html>
